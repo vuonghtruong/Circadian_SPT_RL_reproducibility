@@ -1,5 +1,5 @@
 {
-  "revision": "2026-10-28-GitHub-manuscript-under-submission",
+  "revision": "2026-12-14-Fig2F",
   "files": {
     ".gitattributes": {
       "sha256": "43a5d6a38bf3d3ab74ac72372d7340c397ba345e82d8907a7c566190024534fa",
@@ -86,8 +86,8 @@
       "bytes": 11998
     },
     "code/phase_lag.py": {
-      "sha256": "46337c8317fbe53044f2ea152df06530822397d987aee23b75cbc593762ce516",
-      "bytes": 10345
+      "sha256": "1b6ca4e10e40d55ed27ba9e6ec64ec4ff4be1864e3ad1fb48f7ba2949a4d283d",
+      "bytes": 12304
     },
     "code/publication_polish.py": {
       "sha256": "7727c4920b14917a7c3c8f77992168df921e3adf33bee5f7fa5650413804ed4f",
@@ -210,8 +210,8 @@
       "bytes": 624
     },
     "README.md": {
-      "sha256": "1cabdff7d80c3308f7e31fd579d75933a8c2e311e82e9dea2cdcbf37e446f5b0",
-      "bytes": 1229
+      "sha256": "30520e4dead00df1dd947d13f7375b4ed4167f3163260ab1f0baa9a453e39a24",
+      "bytes": 1356
     },
     "refit_reproducibility_report.json": {
       "sha256": "6949aab0fe381aa7eee9dea5a6fbf595b404acd213f413ff4a3ab9b879ed529c",
@@ -356,6 +356,10 @@
     "results/figure2F_individual_R2.csv": {
       "sha256": "83bfccfda1cc51851aa539ee7a1535cacd6beda54d3432c4405d10221e0d3232",
       "bytes": 22860
+    },
+    "results/figure2f_low_intake.csv": {
+      "sha256": "e9d05dc22a52c66f1435be3e8a4b08082d983fd1d836bc2086b8fab7ed06112f",
+      "bytes": 3815
     },
     "results/figure2F_paired_lag_animals.csv": {
       "sha256": "f7b35450a173ab0185c628ba908d9d7c4ce2a53c2c8ff93cef2003cb2aa5b8d5",

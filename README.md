@@ -1,6 +1,6 @@
 # Circadian palatable-fluid preference
 
-Data and code accompanying **Circadian modulation and learning shape palatable fluid preference rhythms in mice**, by Vuong Hung Truong, Amalia Ridla Rahim, and Jihwan Myung.
+Data and code accompanying **Palatable fluid preference in mice varies with the daily organization of drinking**, by Vuong Hung Truong, Amalia Ridla Rahim, and Jihwan Myung.
 
 **Manuscript status: under submission.**
 
@@ -25,6 +25,8 @@ Regenerate figures and tables using the saved fitted parameters:
 ```bash
 python reproduce.py
 ```
+
+Run `python reproduce.py lag` to reproduce the Fig 2F low-intake analysis in `recomputed/lag/results/figure2f_low_intake.csv`.
 
 Refit from the combined dataset and check agreement with the saved parameters:
 

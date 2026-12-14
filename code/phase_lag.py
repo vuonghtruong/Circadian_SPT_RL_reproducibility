@@ -46,6 +46,44 @@ def cross_corr(x,y):
     if den<=1e-14:return np.full(8,np.nan)
     return np.array([np.dot(x,np.roll(y,-k))/den for k in range(-4,4)])
 
+def low_intake_sensitivity(profiles, dest):
+    """Fig 2F. Mask pairs without compressing time, using the archived animal IDs."""
+    lags = np.arange(-4, 4)
+    rows = []
+    for cutoff in (0., 0.05, 0.10, 0.25, 0.50, 1.00):
+        groups = {}
+        for animal_id, x, y in profiles:
+            keep = x > cutoff
+            curve = []
+            for k in lags:
+                valid = keep & np.roll(keep, -k)
+                if valid.sum() < 6:
+                    break
+                a, b = x[valid], np.roll(y, -k)[valid]
+                a, b = a - a.mean(), b - b.mean()
+                scale = np.linalg.norm(a) * np.linalg.norm(b)
+                if scale <= 1e-14:
+                    break
+                curve.append((a @ b) / scale)
+            # Use the same sessions for all lags within a cutoff.
+            if len(curve) == len(lags):
+                groups.setdefault(animal_id, []).append(curve)
+        n = len(groups)
+        if n < 2:
+            raise ValueError(f"Insufficient profiles at {cutoff} g")
+        z = np.array([np.mean(groups[key], axis=0) for key in sorted(groups)])
+        mean = z.mean(axis=0)
+        idx = np.random.default_rng(SEED + n).integers(0, n, size=(REPEATS, n))
+        # Simultaneous 95% interval over lags, separately for each cutoff.
+        width = np.quantile(np.max(abs(z[idx].mean(axis=1) - mean), axis=1), 0.95)
+        for lag, r in zip(lags, mean):
+            rows.append(dict(exclude_at_or_below_g=cutoff, lag_h=3 * lag,
+                             n_animal_ids=n, n_sessions=sum(map(len, groups.values())),
+                             mean_r=r, simultaneous_low=max(-1, r - width),
+                             simultaneous_high=min(1, r + width)))
+    pd.DataFrame(rows).to_csv(dest / 'figure2f_low_intake.csv', index=False)
+
+
 def main(base,dest):
     dest.mkdir(parents=True,exist_ok=True)
     phase=read_csv(base,'paired_phases')
@@ -75,7 +113,7 @@ def main(base,dest):
     summary.to_csv(dest/'figure2F_paired_lag_summary.csv',index=False)
     pd.concat(boots,ignore_index=True).to_csv(dest/'figure2F_paired_lag_bootstrap.csv',index=False)
     # Independent cosinor reconstruction validates phase convention and lag sign.
-    recovered=[];xc=[];excluded=[]
+    recovered=[];xc=[];excluded=[];profiles=[]
     for mid,g in bins[bins.legacy_age_cohort].groupby('MouseID'):
         g=g.sort_values('bin_index');t=g.ZT.to_numpy(float)
         params=[]
@@ -88,6 +126,7 @@ def main(base,dest):
         x=g.total_g.to_numpy(float);y=g.preference.to_numpy(float)
         if len(g)!=8 or not np.isfinite(x).all() or not np.isfinite(y).all() or np.std(x)<1e-12 or np.std(y)<1e-12:
             excluded.append(dict(MouseID=mid,reason='incomplete or constant 8-bin profile'));continue
+        profiles.append((g.inferred_animal_id.iloc[0], x, y))
         correlations=cross_corr(x,y)
         assert np.allclose(correlations,[np.corrcoef(x,np.roll(y,-k))[0,1] for k in range(-4,4)],atol=1e-12)
         assert abs(correlations.mean())<1e-12 and np.max(abs(correlations))<=1+1e-12
@@ -116,6 +155,7 @@ def main(base,dest):
         best_b=lags[b.argmax(axis=1)]
         for lag in lags:peak.append(dict(scope=name,lag_h=int(lag),bootstrap_peak_fraction=np.mean(best_b==lag),observed_peak=bool(lag in best)))
     pd.DataFrame(curves).to_csv(dest/'intake_preference_xcorr_summary.csv',index=False)
+    low_intake_sensitivity(profiles, dest)
     pd.DataFrame(peak).to_csv(dest/'intake_preference_xcorr_peak_bootstrap.csv',index=False)
     pd.DataFrame(contrasts).to_csv(dest/'intake_preference_xcorr_vs_zero.csv',index=False)
     # Known 3h shifted waveform establishes positive-lag convention.
