@@ -4,7 +4,7 @@ Positive lag means preference follows total intake. Sessions are averaged within
 likely animal before population summaries. No animals are selected by lag sign.
 """
 from pathlib import Path
-import argparse, hashlib, json
+import argparse, hashlib
 import numpy as np
 import pandas as pd
 
@@ -165,8 +165,6 @@ def main(base,dest):
     # Equal-animal calculation is invariant when every session is duplicated.
     doubled=animal_vectors(pd.concat([primary,primary],ignore_index=True))
     assert np.allclose(doubled[['lag_real','lag_imag']],units[['lag_real','lag_imag']],atol=1e-14)
-    report=dict(seed=SEED,bootstrap_repeats=REPEATS,primary_n_animals=len(units),primary_n_sessions=len(primary),positive_lag='preference later than total intake',phase_definition='wrap(preference acrophase - intake acrophase) in [-12,12) hours',cross_correlation_definition='Pearson r(total[t],preference[t+lag]); periodic8bin profiles; positive lag preference follows intake',cross_correlation_resolution_h=3,xcorr_excluded_sessions=excluded,independent_phase_reconstruction_max_error_h=float(max_phase_error),independent_pearson_calculation_check=True,synthetic_positive_lag_check=True,repeated_session_weight_check=True,bootstrap_scope='animal sampling conditional on estimated session phases; does not propagate full cosinor parameter uncertainty',limitations=['one24h cycle does not establish endogenous period','weak harmonics yield uncertain acrophases','circular profile correlation assumes periodic continuation','preference contains total intake in its denominator','exploratory replacement of previous panel F; original phase-concentration results retained'])
-    (dest/'phase_lag_manifest.json').write_text(json.dumps(report,indent=2))
     print(summary.to_string(index=False));print(pd.DataFrame(curves).query("scope=='All'").to_string(index=False));print(pd.DataFrame(contrasts).query("scope=='All' and lag_h==3").to_string(index=False))
 
 if __name__=='__main__':

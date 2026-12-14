@@ -1,6 +1,5 @@
 """Paired animal bootstrap of phase concentration, not a test across resamples."""
 from common import *
-import json
 
 def build(repeats=5000):
     frame=pd.read_csv(OUT/'results/paired_phases.csv')
@@ -22,8 +21,7 @@ def build(repeats=5000):
     for metric,estimate,v in [('intake_R',ra,a),('preference_R',rb,b),('difference_R_intake_minus_preference',ra-rb,difference)]:
         lo,hi=np.quantile(v,[.025,.975]);summary.append(dict(metric=metric,estimate=estimate,ci_low=lo,ci_high=hi,n_animals=len(z),n_sessions=len(frame),bootstrap_repeats=repeats,method='paired animal-cluster bootstrap; one mean session phasor per animal; percentile 95% interval'))
     save_table(pd.DataFrame(summary),'figure2F_phase_bootstrap_summary')
-    # Keep the originally requested individual-R2 analysis, with its bootstrap
-    # uncertainty, even though the new main panel asks the phase-coherence question.
+    # Bootstrap individual R-squared associations by animal.
     r2=pd.read_csv(OUT/'results/figure2F_individual_R2.csv');animal_ids=sorted(r2.inferred_animal_id.unique())
     sufficient=[]
     for mid in animal_ids:
@@ -40,6 +38,5 @@ def build(repeats=5000):
     assert (counts>1).any() and (counts==0).any()
     assert len(units)==frame.inferred_animal_id.nunique() and units.n_sessions.sum()==len(frame)
     assert np.all((rows[['intake_R','preference_R']]>=0)&(rows[['intake_R','preference_R']]<=1))
-    (OUT/'results/figure2F_bootstrap_manifest.json').write_text(json.dumps(dict(n_animals=len(z),n_sessions=len(frame),repeats=repeats,multiplicity_check_passed=True,resampled_cluster_rows=len(idx[0]),resamples_are_not_independent_animals=True,no_resample_correlation_p_value=True),indent=2))
     print(pd.DataFrame(summary).to_string(index=False),flush=True)
 

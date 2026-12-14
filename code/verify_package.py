@@ -2,7 +2,7 @@
 from common import *
 from models import MODEL_NAMES, PARAM_NAMES, allocate, predict
 from statistics import cosinor
-import json, importlib.metadata
+import json
 
 def main():
     records=[]
@@ -16,7 +16,7 @@ def main():
     check('No duplicated interval keys',not b.duplicated(['MouseID','bin_index']).any())
     check('Eight chronological intervals per session',b.groupby('MouseID').size().eq(8).all())
     check('No AD animals in shared dataframe',not b.excluded_AD.any())
-    check('140 distinct likely animals in primary cohort',primary.MouseID.nunique()==140 and primary.inferred_animal_id.nunique()==140)
+    check('140 distinct inferred animal IDs in primary cohort',primary.MouseID.nunique()==140 and primary.inferred_animal_id.nunique()==140)
     check('No restricted-feeding animals in model cohort',not primary.excluded_RF.any())
     check('Model cohort is palatable only',primary.fluid.isin(['sucrose','saccharin']).all())
     check('Total intake reconstructs from two bottle columns',np.allclose(b.total_g,b.bottle_A_Consumption+b.bottle_B_Consumption,atol=1e-12,rtol=0))
@@ -114,12 +114,6 @@ def main():
         distance=abs(za-zb)
         delta=(np.angle(za)*12/np.pi-np.angle(zb)*12/np.pi+12)%24-12
         check('Genotype phase vector '+row.lighting+' '+row.metric+' '+row.genotype,abs(distance-row.vector_difference)<1e-12 and abs(delta-row.mean_difference_h)<1e-12)
-    manifest=ROOT/'manifest_sha256.json'
-    if manifest.exists():
-        entries=json.loads(manifest.read_text())['files']
-        for name,item in entries.items():
-            if name.startswith(('data/','results/','tables/','code/')) or name in ['reproduce.py','requirements.txt']:
-                check('SHA256 '+name,hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==item['sha256'])
     out=ROOT/'verification';out.mkdir(exist_ok=True)
     summary={'passed':True,'checks':records,'prediction_replay_sha256':hashlib.sha256(pd.DataFrame(replayed).to_csv(index=False,float_format='%.12g').encode()).hexdigest(),
       'scope':'Saved-parameter numerical replay and cohort/statistical invariants; no optimizer rerun or raw-workbook re-preprocessing.'}

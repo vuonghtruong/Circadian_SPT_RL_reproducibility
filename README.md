@@ -1,12 +1,16 @@
 # Circadian palatable-fluid preference
 
-Data and code accompanying **Palatable fluid preference in mice varies with the daily organization of drinking**, by Vuong Hung Truong, Amalia Ridla Rahim, and Jihwan Myung.
+Data and code for *Palatable fluid preference in mice varies with the daily organization of drinking* (under submission).
 
-**Manuscript status: under submission.**
+## Data license and citation
+
+The [data and numerical results](data/LICENSE.md) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). When sharing or adapting them, credit the authors, link to the license and indicate any changes. Please cite the dataset in publications that use it.
+
+> Truong VH, Rahim AR, Myung J (2026). *Palatable fluid preference in mice varies with the daily organization of drinking* [dataset]. [GitHub](https://github.com/vuonghtruong/Circadian_SPT_RL_reproducibility).
 
 ## Contents
 
-- `data/analysis_bins.csv`: combined, validated empirical dataset.
+- `data/analysis_bins.csv`: combined empirical dataset.
 - `data/data_dictionary.md`: variable definitions and units.
 - `results/`: fitted parameters and numerical results.
 - `code/`: analysis, model-fitting and figure-generation scripts.
@@ -39,5 +43,3 @@ The output directory must be new. To verify the supplied data and saved results 
 ```bash
 python reproduce.py verify
 ```
-
-Dependency versions and the reproducibility report are included. The manuscript citation and DOI will be added when available.

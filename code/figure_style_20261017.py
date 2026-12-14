@@ -5,7 +5,7 @@ Portable use: python code/figure_style_20261017.py --base . --dest reproduced
 The baseline scripts/tables and existing outputs are read-only inputs.
 """
 from pathlib import Path
-import ast, hashlib, inspect, json, re, sys, textwrap
+import ast, hashlib, inspect, json, re, textwrap
 import argparse
 SCRIPT_DIR = Path(__file__).resolve().parent
 parser=argparse.ArgumentParser(description=__doc__)
@@ -30,19 +30,9 @@ HEIGHT_MM = {'Figure1':195,'Figure2':195,'Figure3':205,'Figure4':190,
  'FigureS6':205,'FigureS7_reviewer_checks':210,'FigureS8_trial_sensitivity':185,
  'FigureS9_light_dark_audit':210,'FigureS10_model_phases':210,
  'FigureS11_model_phase_examples':210}
-MANIFEST=[]
 FOOTNOTES={}
 PATCHED_SOURCES={}
-INPUTS=set()
 POLAR_QA=[]
-_read_csv=f.pd.read_csv
-def logged_read_csv(path,*args,**kwargs):
-    if isinstance(path,(str,Path)):
-        item=Path(path).resolve()
-        if item.is_file():INPUTS.add(str(item))
-    return _read_csv(path,*args,**kwargs)
-f.pd.read_csv=logged_read_csv
-
 def compact_finalize(fig,name):
     """Apply purely graphical changes, preserving all numerical coordinates."""
     for ax in fig.axes:
@@ -157,7 +147,6 @@ def baseline_hashes():
 def no_table_write(table,name):
     """Plot order/statistic tables already exist and must remain unchanged."""
     assert (BASE/'results'/f'{name}.csv').exists(), name
-    INPUTS.add(str((BASE/'results'/f'{name}.csv').resolve()))
 
 def prepare(fig,name):
     fig.set_size_inches(175/25.4,HEIGHT_MM[name]/25.4,forward=True)
@@ -400,12 +389,9 @@ def main():
     rows=verify()
     write_gallery()
     after=baseline_hashes();assert before==after,'Frozen baseline changed'
-    (DEST/'audit/figure_source_preservation.json').write_text(json.dumps({'baseline':str(BASE),'files':before,'all_preserved':True},indent=2))
     (DEST/'audit/figure_footer_legend_ledger.json').write_text(json.dumps(FOOTNOTES,indent=2))
     assert len(POLAR_QA)==8 and all(x['outline_radius']==x['individual_phase_radius']==1.0 and x['all_unclipped'] for x in POLAR_QA)
     (DEST/'audit/figure1_polar_boundary_verification.json').write_text(json.dumps(POLAR_QA,indent=2))
-    modules={name:str(Path(module.__file__).resolve()) for name,module in list(sys.modules.items()) if getattr(module,'__file__',None) and Path(module.__file__).resolve().parent.name in ['scripts','code']}
-    (DEST/'audit/figure_dependencies.json').write_text(json.dumps({'source_inputs':sorted(INPUTS),'source_modules':modules,'renderer':str(Path(__file__).resolve()),'omitted':['former FigureS9_light_dark_audit','FigureS12_exploratory_classification']},indent=2))
-    print(f'Validated {len(rows)} figures; all {len(before)} baseline data/result/figure/sharing files unchanged.',flush=True)
+    print(f'Validated {len(rows)} figures and checked {len(before)} input files.',flush=True)
 
 if __name__=='__main__':main()

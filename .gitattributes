@@ -1,4 +1,4 @@
-# Preserve distributed reference bytes for SHA-256 verification.
+# Preserve original line endings.
 * -text
 *.pdf binary
 *.png binary

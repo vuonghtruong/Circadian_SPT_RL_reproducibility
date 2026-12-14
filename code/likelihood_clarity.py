@@ -28,7 +28,7 @@ def install(f, renderer):
         eligible = np.isfinite(observed)
         labels = [r'$\log_{10}\alpha$', r'$\log\beta_0$', r'$r_0$',
                   r'$A_r$', r'$\phi$ (rad)', r'$A_\beta$']
-        manifest, checks = [], []
+        selection_rows, checks = [], []
 
         for name, model in [('FigureS4', 'simple'), ('FigureS5', 'reward'), ('FigureS6', 'full')]:
             row = fits[(fits.MouseID == mid) & fits.model.eq(model)].iloc[0]
@@ -139,10 +139,10 @@ def install(f, renderer):
                                diagonal_points_per_parameter=60, surface_grid_shape=[25,25]))
             assert inversion_error == 0
             f.save(fig, name)
-            manifest.append(dict(figure=name, MouseID=mid, model=model,
+            selection_rows.append(dict(figure=name, MouseID=mid, model=model,
                                  selection='Median cross-entropy among converged Simple fits, same session for all landscapes'))
         # This remains the original selection table, never a new fitted result.
-        f.save_table(f.pd.DataFrame(manifest), 'landscape_selection')
+        f.save_table(f.pd.DataFrame(selection_rows), 'landscape_selection')
         (renderer['DEST']/'audit'/'likelihood_surface_sign_check.json').write_text(
             json.dumps({'definition':'ell = -1000 * intake-weighted cross entropy; delta ell = ell(candidate) - ell(primary fit)',
                         'interpretation':'Scaled pseudo log-likelihood; larger is better. Unobserved event count is assumed.',

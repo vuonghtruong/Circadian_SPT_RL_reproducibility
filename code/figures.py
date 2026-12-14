@@ -287,7 +287,7 @@ def supplement3():
 def landscapes(bins):
     fits=read('corrected_expected_model_fits');best=fits[(fits.model=='simple')&fits.converged].sort_values(['cross_entropy','MouseID']);mid=best.iloc[len(best)//2].MouseID
     g=bins[bins.MouseID==mid].sort_values('Time_start');zt=g.ZT.to_numpy(float);el=g.elapsed_h.to_numpy(float);idx=g.bin_index.to_numpy(np.int64);n=allocate(g.total_g,1000);w=g.total_g.to_numpy()/g.total_g.sum();y=g.preference.to_numpy()
-    manifest=[]
+    selection_rows=[]
     for name,model in [('FigureS4','simple'),('FigureS5','reward'),('FigureS6','full')]:
         r=fits[(fits.MouseID==mid)&(fits.model==model)].iloc[0];par=np.array(json.loads(r.parameters));bounds=np.array(bounds_for(model));k=len(par)
         fig,axs=plt.subplots(k,k,figsize=(max(7,k*1.8),max(6.5,k*1.65)));fig.subplots_adjust(hspace=.4,wspace=.4,top=.87,bottom=.10)
@@ -325,8 +325,8 @@ def landscapes(bins):
         fig.text(.5,.975,f'{LABEL[model]}'+(' + Bias' if model=='simple' else '')+': conditional loss slices',fontsize=10,va='top',ha='center')
         short_id=mid.split('_')[0];file_date=mid.split('_')[1][:8];fig.text(.5,.943,f'Same representative animal: {short_id}; session {file_date}',fontsize=8,ha='center')
         fig.text(.5,.012,'Δ negative log-score, scaled to 1,000 assumed trials. Other parameters fixed; slices do not prove identifiability or global optimality.',ha='center',fontsize=6.5)
-        save(fig,name);manifest.append(dict(figure=name,MouseID=mid,model=model,selection='Median cross-entropy among converged Simple fits, same session for all landscapes'))
-    save_table(pd.DataFrame(manifest),'landscape_selection')
+        save(fig,name);selection_rows.append(dict(figure=name,MouseID=mid,model=model,selection='Median cross-entropy among converged Simple fits, same session for all landscapes'))
+    save_table(pd.DataFrame(selection_rows),'landscape_selection')
 
 def reviewer_supplement():
     fig,axs=plt.subplots(3,2,figsize=(WIDTH_IN,11.5));axs=axs.reshape(2,3);fig.subplots_adjust(left=.14,right=.96,top=.94,bottom=.09,hspace=.70,wspace=.55)
