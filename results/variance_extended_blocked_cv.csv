@@ -3559,46 +3559,6 @@ NL10_20201015 - Saccharine preference test young .xlsx,step_bias,0,0.00811182464
 NL10_20201015 - Saccharine preference test young .xlsx,step_bias,1,0.0080216286866449,0.0085209415809613,True
 NL10_20201015 - Saccharine preference test young .xlsx,step_bias,2,0.0115491042423497,0.0124840891311825,True
 NL10_20201015 - Saccharine preference test young .xlsx,step_bias,3,0.0012718312914935,0.0012756137475203,True
-NL10_20201123 - sucrose preference test PA.xlsx,bias,0,0.006296083043314,0.0067352132503444,True
-NL10_20201123 - sucrose preference test PA.xlsx,bias,1,0.0086800236322255,0.0085099605670237,True
-NL10_20201123 - sucrose preference test PA.xlsx,bias,2,0.0008682897684394,0.0009653112092728,True
-NL10_20201123 - sucrose preference test PA.xlsx,bias,3,0.003364671642152,0.0035938912300144,True
-NL10_20201123 - sucrose preference test PA.xlsx,full,0,0.0307650611779829,0.0337816122919722,True
-NL10_20201123 - sucrose preference test PA.xlsx,full,1,0.1409677005980453,0.1462081727337699,True
-NL10_20201123 - sucrose preference test PA.xlsx,full,2,0.001277130484242,0.001300714865209,True
-NL10_20201123 - sucrose preference test PA.xlsx,full,3,0.0395426675128632,0.0412105661216517,True
-NL10_20201123 - sucrose preference test PA.xlsx,full_no_swap,0,0.3826348746466285,0.3932207328670915,True
-NL10_20201123 - sucrose preference test PA.xlsx,full_no_swap,1,0.044557990509015946,0.04274469657447913,True
-NL10_20201123 - sucrose preference test PA.xlsx,full_no_swap,2,0.03753519836654468,0.03778731245460977,True
-NL10_20201123 - sucrose preference test PA.xlsx,full_no_swap,3,0.017673462792067905,0.016247560206171928,True
-NL10_20201123 - sucrose preference test PA.xlsx,linear_bias,0,0.0086358826801938,0.0096761945280279,True
-NL10_20201123 - sucrose preference test PA.xlsx,linear_bias,1,0.0086367542138836,0.0084696582432976,True
-NL10_20201123 - sucrose preference test PA.xlsx,linear_bias,2,0.0010144127436922,0.0011230728689288,True
-NL10_20201123 - sucrose preference test PA.xlsx,linear_bias,3,0.0032777628233027,0.0033342302250443,True
-NL10_20201123 - sucrose preference test PA.xlsx,random,0,0.034730754821069056,0.03772259397838128,True
-NL10_20201123 - sucrose preference test PA.xlsx,random,1,0.027079207658987556,0.028235444388729356,True
-NL10_20201123 - sucrose preference test PA.xlsx,random,2,0.020419361343512604,0.019808574531325705,True
-NL10_20201123 - sucrose preference test PA.xlsx,random,3,0.03194697806150071,0.033727910444396915,True
-NL10_20201123 - sucrose preference test PA.xlsx,reward,0,0.1167362113324364,0.1300463285383819,True
-NL10_20201123 - sucrose preference test PA.xlsx,reward,1,0.0100439912472297,0.0102468559668845,True
-NL10_20201123 - sucrose preference test PA.xlsx,reward,2,0.0007739321270996,0.000860214660081,True
-NL10_20201123 - sucrose preference test PA.xlsx,reward,3,0.0395426675128632,0.0412105661216517,True
-NL10_20201123 - sucrose preference test PA.xlsx,reward_no_swap,0,0.04384264161058142,0.04777624127622148,True
-NL10_20201123 - sucrose preference test PA.xlsx,reward_no_swap,1,0.012226387979251433,0.01182412126001447,True
-NL10_20201123 - sucrose preference test PA.xlsx,reward_no_swap,2,0.002929438706249069,0.003156770756823625,True
-NL10_20201123 - sucrose preference test PA.xlsx,reward_no_swap,3,0.005608157494840755,0.00519477954758778,True
-NL10_20201123 - sucrose preference test PA.xlsx,simple,0,0.0063776528997776,0.0067957776549909,True
-NL10_20201123 - sucrose preference test PA.xlsx,simple,1,0.0086580630053187,0.0084969576695904,True
-NL10_20201123 - sucrose preference test PA.xlsx,simple,2,0.0007739430326667,0.0008602263725742,True
-NL10_20201123 - sucrose preference test PA.xlsx,simple,3,0.003393803508035,0.003624247541994,True
-NL10_20201123 - sucrose preference test PA.xlsx,simple_no_swap,0,0.03429262937839706,0.0372319890458996,True
-NL10_20201123 - sucrose preference test PA.xlsx,simple_no_swap,1,0.009896894530402784,0.009580784020324097,True
-NL10_20201123 - sucrose preference test PA.xlsx,simple_no_swap,2,0.001801181490791898,0.0019709474028560365,True
-NL10_20201123 - sucrose preference test PA.xlsx,simple_no_swap,3,0.003061147087115141,0.003121605880391231,True
-NL10_20201123 - sucrose preference test PA.xlsx,step_bias,0,0.0069829672550303,0.007656106455955,True
-NL10_20201123 - sucrose preference test PA.xlsx,step_bias,1,0.0090578757224139,0.0088334411617876,True
-NL10_20201123 - sucrose preference test PA.xlsx,step_bias,2,0.0012980117918966,0.0014338628898688,True
-NL10_20201123 - sucrose preference test PA.xlsx,step_bias,3,0.0038857019825869,0.0042297336689533,True
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,bias,0,0.0200449722328024,0.0191340369925646,True
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,bias,1,0.0561708891399934,0.1088742657560801,True
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,bias,2,0.0119020232785019,0.0138207694307199,True
@@ -4319,46 +4279,6 @@ NL9_20201015 - Saccharine preference test young .xlsx,step_bias,0,0.007123346689
 NL9_20201015 - Saccharine preference test young .xlsx,step_bias,1,0.0080008516823781,0.0064932691307136,True
 NL9_20201015 - Saccharine preference test young .xlsx,step_bias,2,0.0007930137831022,0.0010591764198029,True
 NL9_20201015 - Saccharine preference test young .xlsx,step_bias,3,0.0005732033892533,0.000616143791594,True
-NL9_20201123 - sucrose preference test PA.xlsx,bias,0,0.0157829540391465,0.0151828284835122,True
-NL9_20201123 - sucrose preference test PA.xlsx,bias,1,0.0169465265069172,0.0215035441806592,True
-NL9_20201123 - sucrose preference test PA.xlsx,bias,2,0.0165942699519384,0.017427625754145,True
-NL9_20201123 - sucrose preference test PA.xlsx,bias,3,0.0362413719512089,0.0376656406348646,True
-NL9_20201123 - sucrose preference test PA.xlsx,full,0,0.2716478636450931,0.2872366648221582,True
-NL9_20201123 - sucrose preference test PA.xlsx,full,1,0.1082462938165239,0.1246246869965125,True
-NL9_20201123 - sucrose preference test PA.xlsx,full,2,0.0186643191931672,0.0190046714048911,True
-NL9_20201123 - sucrose preference test PA.xlsx,full,3,0.0915283112370583,0.0790676256173986,True
-NL9_20201123 - sucrose preference test PA.xlsx,full_no_swap,0,0.09189792441832027,0.08908774641350826,True
-NL9_20201123 - sucrose preference test PA.xlsx,full_no_swap,1,0.02172202729176464,0.027753183676703708,True
-NL9_20201123 - sucrose preference test PA.xlsx,full_no_swap,2,0.04787198737431796,0.04561598734842411,True
-NL9_20201123 - sucrose preference test PA.xlsx,full_no_swap,3,0.052953609699737045,0.05753829217993084,True
-NL9_20201123 - sucrose preference test PA.xlsx,linear_bias,0,0.0078221243132107,0.0074638273522887,True
-NL9_20201123 - sucrose preference test PA.xlsx,linear_bias,1,0.0224063948022272,0.0284403623780105,True
-NL9_20201123 - sucrose preference test PA.xlsx,linear_bias,2,0.0127232181965881,0.0133305231891494,True
-NL9_20201123 - sucrose preference test PA.xlsx,linear_bias,3,0.0809580598265333,0.0702603055400655,True
-NL9_20201123 - sucrose preference test PA.xlsx,random,0,0.11052672312272174,0.10880037604604542,True
-NL9_20201123 - sucrose preference test PA.xlsx,random,1,0.04908890079655314,0.04074202619588836,True
-NL9_20201123 - sucrose preference test PA.xlsx,random,2,0.04495338573112213,0.043058200012706986,True
-NL9_20201123 - sucrose preference test PA.xlsx,random,3,0.09685500838099552,0.08372317447939016,True
-NL9_20201123 - sucrose preference test PA.xlsx,reward,0,0.2717358401267771,0.2873323413395307,True
-NL9_20201123 - sucrose preference test PA.xlsx,reward,1,0.1082462938165246,0.1246246869965131,True
-NL9_20201123 - sucrose preference test PA.xlsx,reward,2,0.0116920124022403,0.012250893088205,True
-NL9_20201123 - sucrose preference test PA.xlsx,reward,3,0.4187761668394761,0.3787081561194207,True
-NL9_20201123 - sucrose preference test PA.xlsx,reward_no_swap,0,0.09189792441832001,0.08908774641350797,True
-NL9_20201123 - sucrose preference test PA.xlsx,reward_no_swap,1,0.020371312576882673,0.02605860554491805,True
-NL9_20201123 - sucrose preference test PA.xlsx,reward_no_swap,2,0.047588312598132884,0.04534785988407992,True
-NL9_20201123 - sucrose preference test PA.xlsx,reward_no_swap,3,0.048936216586400676,0.05352628344179647,True
-NL9_20201123 - sucrose preference test PA.xlsx,simple,0,0.0081883553981101,0.008538321338346,True
-NL9_20201123 - sucrose preference test PA.xlsx,simple,1,0.0029118274005159,0.0025338636449227,True
-NL9_20201123 - sucrose preference test PA.xlsx,simple,2,0.0071513696184972,0.0070230306849499,True
-NL9_20201123 - sucrose preference test PA.xlsx,simple,3,0.0272441872312576,0.0304041867264281,True
-NL9_20201123 - sucrose preference test PA.xlsx,simple_no_swap,0,0.02009642038170948,0.019271517970388903,True
-NL9_20201123 - sucrose preference test PA.xlsx,simple_no_swap,1,0.016954215872558756,0.021514206347553577,True
-NL9_20201123 - sucrose preference test PA.xlsx,simple_no_swap,2,0.016603140933085146,0.01743714188269707,True
-NL9_20201123 - sucrose preference test PA.xlsx,simple_no_swap,3,0.0362414701276197,0.037665312433261,True
-NL9_20201123 - sucrose preference test PA.xlsx,step_bias,0,0.0214080752157343,0.020690922096971,True
-NL9_20201123 - sucrose preference test PA.xlsx,step_bias,1,0.0317991070832605,0.040038095872615,True
-NL9_20201123 - sucrose preference test PA.xlsx,step_bias,2,0.0151904870567722,0.0159139344890613,True
-NL9_20201123 - sucrose preference test PA.xlsx,step_bias,3,0.0401272188131312,0.0381616035554557,True
 NR10_20200421 - sucrose preference test AB DD .xlsx,bias,0,0.408292419030509,0.408292419030509,True
 NR10_20200421 - sucrose preference test AB DD .xlsx,bias,1,0.3255187258792831,0.3286290818249284,True
 NR10_20200421 - sucrose preference test AB DD .xlsx,bias,2,0.1751266966882157,0.1440203388285137,True

@@ -117,11 +117,6 @@ def model_refits(bins):
             predrows.extend(dict(MouseID=mid,model=model,bin_index=int(idx[i]),ZT=zt[i],observed=y[i],predicted=pred[i],N_bin=int(n[i])) for i in range(len(g)))
         if (j+1)%25==0:print(f'Refit {j+1}/{pal.MouseID.nunique()} sessions ({time.time()-t0:.0f}s)',flush=True)
     fits=pd.DataFrame(fitrows);pred=pd.DataFrame(predrows);save_table(fits,'corrected_expected_model_fits');save_table(pred,'corrected_expected_model_predictions')
-    counts=[]
-    for scale in [100,1000,10000]:
-        best=fits.loc[fits.groupby('MouseID')[f'pseudo_AIC_{scale}'].idxmin()]
-        counts.extend(dict(pseudo_count=scale,model=m,n=int(n)) for m,n in best.model.value_counts().items())
-    save_table(pd.DataFrame(counts),'pseudo_count_penalty_sensitivity')
     # Held-out contiguous three-hour pairs: four folds. Trial availability remains
     # conditioned on observed total intake; held-out preference never enters fitting.
     cv=[]
@@ -210,7 +205,10 @@ def recovery_and_sensitivity(bins,fits):
     """
     rows=[];sensitivity=[]
     eligible=bins[bins.modeling_cohort].groupby('MouseID').filter(lambda g:g.total_g.gt(0).all())
-    ids=sorted(eligible.MouseID.unique());sample=[ids[i] for i in np.linspace(0,len(ids)-1,12,dtype=int)]
+    # Keep the same 12 recordings for all S8 comparisons after linking repeat tests.
+    sample=pd.read_csv(OUT/'results/figureS8_animal_order.csv').sort_values('plot_index').MouseID.tolist()
+    if len(set(sample))!=12 or len(sample)!=12 or not set(sample)<=set(eligible.MouseID):
+        raise ValueError('S8 requires 12 distinct eligible recordings')
     for mid in sample:
         g=eligible[eligible.MouseID==mid].sort_values('Time_start');zt=g.ZT.to_numpy(float);elapsed=g.elapsed_h.to_numpy(float);idx=g.bin_index.to_numpy(np.int64);y=g.preference.to_numpy(float);w=g.total_g.to_numpy(float)
         for N in [100,1000,10000]:

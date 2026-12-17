@@ -88,7 +88,6 @@ L9_20200421 - sucrose preference test Male DD.xlsx,full,reward,-3.66807427095815
 L9_20200609 - sucrose preference test LD .xlsx,full,reward,2.1155347188344678,False
 NL10_20200421 - sucrose preference test old VB DD SPT.xlsx,full,reward,-10.10317388904054,False
 NL10_20201015 - Saccharine preference test young .xlsx,full,reward,-0.8561399307368518,False
-NL10_20201123 - sucrose preference test PA.xlsx,full,reward,-11.378518007855407,False
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,full,reward,,False
 NL1_20201015 - Saccharine preference test young .xlsx,full,reward,0.010044152607100898,False
 NL2_20200421 - sucrose preference test old VB DD SPT.xlsx,full,reward,0.5853580004191521,False
@@ -107,7 +106,6 @@ NL8_20200421 - sucrose preference test old VB DD SPT.xlsx,full,reward,6.83600447
 NL8_20201015 - Saccharine preference test young .xlsx,full,reward,-11.969380514919543,False
 NL9_20200421 - sucrose preference test old VB DD SPT.xlsx,full,reward,-0.8736101071241702,False
 NL9_20201015 - Saccharine preference test young .xlsx,full,reward,10.260395173955168,False
-NL9_20201123 - sucrose preference test PA.xlsx,full,reward,,False
 NR10_20200421 - sucrose preference test AB DD .xlsx,full,reward,-0.646099855495617,False
 NR1_20200421 - sucrose preference test AB DD .xlsx,full,reward,,False
 NR2_20200421 - sucrose preference test AB DD .xlsx,full,reward,-0.002432201774063003,False
@@ -228,7 +226,6 @@ L9_20200421 - sucrose preference test Male DD.xlsx,full,full_no_swap,1.017832861
 L9_20200609 - sucrose preference test LD .xlsx,full,full_no_swap,4.79943713912521,False
 NL10_20200421 - sucrose preference test old VB DD SPT.xlsx,full,full_no_swap,-1.8955217777852305,False
 NL10_20201015 - Saccharine preference test young .xlsx,full,full_no_swap,1.2128501734926864,False
-NL10_20201123 - sucrose preference test PA.xlsx,full,full_no_swap,0.8228000713272436,False
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,full,full_no_swap,,False
 NL1_20201015 - Saccharine preference test young .xlsx,full,full_no_swap,-11.819453960615466,False
 NL2_20200421 - sucrose preference test old VB DD SPT.xlsx,full,full_no_swap,0.7874370887276392,False
@@ -247,7 +244,6 @@ NL8_20200421 - sucrose preference test old VB DD SPT.xlsx,full,full_no_swap,8.67
 NL8_20201015 - Saccharine preference test young .xlsx,full,full_no_swap,-3.0920067099551325,False
 NL9_20200421 - sucrose preference test old VB DD SPT.xlsx,full,full_no_swap,10.97444668158876,False
 NL9_20201015 - Saccharine preference test young .xlsx,full,full_no_swap,-9.482419550379692,False
-NL9_20201123 - sucrose preference test PA.xlsx,full,full_no_swap,,False
 NR10_20200421 - sucrose preference test AB DD .xlsx,full,full_no_swap,0.2861482721153763,False
 NR1_20200421 - sucrose preference test AB DD .xlsx,full,full_no_swap,,False
 NR2_20200421 - sucrose preference test AB DD .xlsx,full,full_no_swap,4.369875650680715,False
@@ -368,7 +364,6 @@ L9_20200421 - sucrose preference test Male DD.xlsx,reward,reward_no_swap,-5.0163
 L9_20200609 - sucrose preference test LD .xlsx,reward,reward_no_swap,2.7213114938204583,False
 NL10_20200421 - sucrose preference test old VB DD SPT.xlsx,reward,reward_no_swap,10.522062171054873,False
 NL10_20201015 - Saccharine preference test young .xlsx,reward,reward_no_swap,0.3685908490037235,False
-NL10_20201123 - sucrose preference test PA.xlsx,reward,reward_no_swap,-0.1617196758469106,False
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,reward,reward_no_swap,0.6511739000240162,False
 NL1_20201015 - Saccharine preference test young .xlsx,reward,reward_no_swap,0.5851684419141066,False
 NL2_20200421 - sucrose preference test old VB DD SPT.xlsx,reward,reward_no_swap,1.1209992876167902,False
@@ -387,7 +382,6 @@ NL8_20200421 - sucrose preference test old VB DD SPT.xlsx,reward,reward_no_swap,
 NL8_20201015 - Saccharine preference test young .xlsx,reward,reward_no_swap,7.957192710533416,False
 NL9_20200421 - sucrose preference test old VB DD SPT.xlsx,reward,reward_no_swap,2.223295286335265,False
 NL9_20201015 - Saccharine preference test young .xlsx,reward,reward_no_swap,-1.8672238731675854,False
-NL9_20201123 - sucrose preference test PA.xlsx,reward,reward_no_swap,11.55504964392134,False
 NR10_20200421 - sucrose preference test AB DD .xlsx,reward,reward_no_swap,3.681959444928683,False
 NR1_20200421 - sucrose preference test AB DD .xlsx,reward,reward_no_swap,0.06669401642869133,False
 NR2_20200421 - sucrose preference test AB DD .xlsx,reward,reward_no_swap,-3.7040810479849533,False

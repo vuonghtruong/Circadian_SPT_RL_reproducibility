@@ -22,6 +22,23 @@ def json_scalar(value):
     raise TypeError(type(value).__name__)
 
 
+def primary_sessions(bins):
+    """Check the dated, first-eligible-session rule before replaying or refitting."""
+    sessions=bins.drop_duplicates('MouseID')
+    eligible=sessions[sessions.palatable_cohort & ~sessions.excluded_AD & ~sessions.excluded_RF]
+    if eligible[['inferred_animal_id','experiment_date']].isna().any().any():
+        raise AssertionError('Missing animal identifier or test date')
+    first=(eligible.sort_values(['experiment_date','MouseID'])
+           .drop_duplicates('inferred_animal_id')
+           .set_index('inferred_animal_id').MouseID)
+    expected=eligible.inferred_animal_id.map(first)
+    if len(first)!=138 or not expected.eq(eligible.earliest_eligible_session).all():
+        raise AssertionError('Earliest eligible session differs from the recorded session')
+    if not bins.modeling_cohort.eq(bins.MouseID.isin(first)).all():
+        raise AssertionError('Model cohort must contain exactly the earliest eligible tests')
+    return sorted(first)
+
+
 def refit_animal(mid):
     from models import fit_one, predict, allocate, MODEL_NAMES
     bins=pd.read_csv(ROOT/'data/analysis_bins.csv')
@@ -52,7 +69,8 @@ def main():
         raise ValueError('Do not replace reference inputs or outputs')
     out.mkdir(parents=True);(out/'animal_checkpoints').mkdir()
     bins=pd.read_csv(ROOT/'data/analysis_bins.csv')
-    ids=sorted(bins.loc[bins.modeling_cohort,'MouseID'].unique())
+    ids=primary_sessions(bins)
+    full_count=len(ids)
     if args.limit:ids=ids[:args.limit]
     fitrows=[];predrows=[];start=time.time()
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
@@ -64,6 +82,8 @@ def main():
     fit=pd.DataFrame(fitrows).sort_values(['MouseID','model'])
     pred=pd.DataFrame(predrows).sort_values(['MouseID','model','bin_index'])
     saved=pd.read_csv(ROOT/'results/corrected_expected_model_fits.csv')
+    if len(ids)==full_count and set(saved.MouseID)!=set(ids):
+        raise AssertionError('Saved fits cover a different cohort')
     saved=saved[saved.MouseID.isin(ids)].set_index(['MouseID','model'])
     if set(zip(fit.MouseID,fit.model))!=set(saved.index):
         raise AssertionError('Fresh and saved fit keys differ')
@@ -78,10 +98,15 @@ def main():
             pseudo_AIC_difference=float(row.pseudo_AIC_1000-old.pseudo_AIC_1000)))
     comparison=pd.DataFrame(comparisons)
     reference_pred=pd.read_csv(ROOT/'results/corrected_expected_model_predictions.csv')
+    if len(ids)==full_count and set(reference_pred.MouseID)!=set(ids):
+        raise AssertionError('Saved predictions cover a different cohort')
+    reference_pred=reference_pred[reference_pred.MouseID.isin(ids)]
     joined=pred.merge(reference_pred[['MouseID','model','bin_index','predicted']],
         on=['MouseID','model','bin_index'],suffixes=('_fresh','_saved'),validate='one_to_one')
+    if len(joined)!=len(pred) or len(joined)!=len(reference_pred):
+        raise AssertionError('Fresh and saved prediction keys differ')
     summary=dict(n_animals=len(ids),n_fits=len(fit),n_predictions=len(pred),
-        complete_primary_cohort=len(ids)==140,
+        complete_primary_cohort=len(ids)==full_count,
         max_parameter_difference=float(comparison.max_parameter_difference.max()),
         max_cross_entropy_difference=float(abs(comparison.cross_entropy_difference).max()),
         max_pseudo_AIC_difference=float(abs(comparison.pseudo_AIC_difference).max()),

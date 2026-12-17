@@ -30,11 +30,11 @@ def install(f,renderer):
             twin.spines['right'].set_visible(True)
 
         tests=f.read('genotype_vs_control_phase_tests')
+        totals=phase.groupby('Genotype').inferred_animal_id.nunique()
         handles=[Line2D([],[],ls='',marker=MARKERS[g],color=COLORS[g],markersize=5,
-                 label='Control genotype' if g=='Control' else g) for g in COLORS]
+                 label=f'{g} (n = {totals[g]})') for g in COLORS]
         fig.legend(handles=handles,loc='center',bbox_to_anchor=(.52,.415),ncol=3,frameon=False,
                    handletextpad=.5,columnspacing=1.7)
-        fig.text(.52,.382,'LD + early DD pooled; n (Control / AB / VB) = 44 / 17 / 22',ha='center',va='center',fontsize=8)
         audit=[]
         for row,lighting in enumerate(['LD+DD']):
             for column,(metric,name) in enumerate([('total_phase','Total intake'),('pref_phase','Preference')]):

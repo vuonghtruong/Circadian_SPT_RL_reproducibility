@@ -102,42 +102,60 @@ def figure1(bins):
     save(fig,'Figure1')
 
 def figure2(bins):
-    age=bins[bins.legacy_age_cohort];phase=read('paired_phases');dn=read('day_night_tests');lag=read('paired_circular_tests')
-    fig=plt.figure(figsize=(WIDTH_IN,10.1))
-    gs=fig.add_gridspec(5,4,height_ratios=[1.65,1.65,1.25,2.4,1.65],left=.10,right=.91,top=.955,bottom=.09,hspace=.95,wspace=.72)
+    """Keep repeated sessions in profiles and use the appropriate animal count for each test."""
+    age=bins[bins.legacy_age_cohort]
+    phase=read('paired_phases')
+    fig=plt.figure(figsize=(WIDTH_IN,195/25.4))
+    gs=fig.add_gridspec(2,4,left=.094,right=.902,top=.951,bottom=.643,hspace=.42,wspace=.28)
     for row,sex in enumerate(['F','M']):
-        top=gs[row,:].subgridspec(1,4,wspace=.32)
         for j,a in enumerate(AGE_ORDER):
-            g=age[(age.Sex==sex)&(age.age_group==a)];cell=top[j].subgridspec(2,1,height_ratios=[1,.8],hspace=.12);ax=fig.add_subplot(cell[0]);panel(ax,'A' if row==0 and j==0 else 'B' if row==1 and j==0 else '',f'{a.replace("EarlyMid","Early-mid")}\n{sex}, n={g.MouseID.nunique()}')
-            individual_lines(ax,g,'total_g',BLUE,.22);profile(ax,g,'total_g',BLUE);ax.set_ylim(0,5);twin=ax.twinx();individual_lines(twin,g,'preference',ORANGE,.22);profile(twin,g,'preference',ORANGE);ax.tick_params(axis='y',colors=BLUE);twin.tick_params(axis='y',colors=ORANGE)
-            ax.set_xlabel('');ax.tick_params(labelbottom=False);twin.set_xlabel('')
-            ax.set_ylabel('Total\nintake (g)' if j==0 else '',color=BLUE);twin.set_ylabel('Preference' if j==3 else '',color=ORANGE)
-            if j:ax.tick_params(labelleft=False)
-            if j!=3:twin.tick_params(labelright=False)
-            lower=fig.add_subplot(cell[1]);
-            for metric,color,label in [('water_g','#3986b6','Water'),('reward_g','#c76c50','Sweet')]:
-                individual_lines(lower,g,metric,color,.22);profile(lower,g,metric,color,label=label)
-            lower.set_ylim(0,4);lower.set_yticks([0,2,4]);lower.set_xticks([0,12,24]);lower.set_ylabel('Fluid\nintake (g)' if j==0 else '');lower.set_xlabel('ZT/CT (h)')
-            if j:lower.tick_params(labelleft=False)
-            if j==0:lower.legend(frameon=False,fontsize=8,loc='upper left',handlelength=1,handletextpad=.3,labelspacing=.15)
-    daytests=read('figure2C_tests').set_index('metric');ax=fig.add_subplot(gs[2,0]);panel(ax,'C',f'Day/night (n={int(daytests.loc["total_g","n"])})')
+            g=age[(age.Sex==sex)&(age.age_group==a)]
+            cell=gs[row,j].subgridspec(2,1,height_ratios=[1,.66],hspace=.36)
+            ax=fig.add_subplot(cell[0])
+            title=f'{a.replace("EarlyMid","Early-mid")} ({g.MouseID.nunique()})'
+            panel(ax,'AB'[row] if j==0 else '',title)
+            ax._age_color=AGE_COLOR[a]
+            twin=ax.twinx()
+            lower=fig.add_subplot(cell[1])
+            sweet=lower.twinx()
+            for target,metric,color,axis_title,limit,ticks in [
+                (ax,'total_g',BLUE,'Total\nintake (g)',9,[0,4,8]),
+                (twin,'preference',ORANGE,'Preference',1,[0,.5,1]),
+                (lower,'water_g','#3986b6','Water\nintake (g)',6.3,[0,3,6]),
+                (sweet,'reward_g','#c76c50','Palatable\nfluid (g)',6.3,[0,3,6])]:
+                individual_lines(target,g,metric,color,.22)
+                profile(target,g,metric,color)
+                right=target in (twin,sweet)
+                outer=j==(3 if right else 0)
+                target.set_ylim(0,limit)
+                target.set_yticks(ticks)
+                target.set_xticks([0,12,24])
+                target.set_xlabel('ZT/CT (h)' if row==1 and target is lower else '')
+                target.set_ylabel(axis_title if outer else '',color=color,labelpad=2)
+                target.tick_params(axis='y',colors=color,labelleft=outer and not right,labelright=outer and right)
+                if target is not lower:target.tick_params(axis='x',labelbottom=False)
+    daytests=read('figure2C_tests').set_index('metric')
+    ax=fig.add_axes([.094,.431,.137,.119]);panel(ax,'C','Day / night')
     for i,(metric,color) in enumerate([('total_g',BLUE),('preference',ORANGE)]):
         row=daytests.loc[metric];target=ax if i==0 else ax.twinx()
         if i==0:target.bar([0,1],[row.day_mean,row.night_mean],yerr=[row.day_sem,row.night_sem],width=.62,color=['#bbb','#555'],capsize=3)
         else:target.errorbar([0,1],[row.day_mean,row.night_mean],yerr=[row.day_sem,row.night_sem],fmt='o-',color=color,capsize=3,ms=4)
         target.set_ylim(0,4 if i==0 else 1.2);target.tick_params(axis='y',colors=color)
+        target.set_yticks([0,2,4] if i==0 else [0,.5,1])
         target.set_ylabel('Intake (g / 3 h)' if i==0 else '',color=color)
-        bracket(target,0,1,3.35 if i==0 else .84,.05 if i==0 else .02,stars(row.q_bh),color='k' if i==0 else color,fontsize=8)
+        bracket(target,0,1,3.58 if i==0 else .80,.05 if i==0 else .02,stars(row.q_bh),color='k' if i==0 else color,fontsize=8)
     ax.set_xticks([0,1],['Day','Night']);ax.set_xlim(-.25,1.25)
-    for column,metric,letter in [(1,'total_phase','D'),(2,'pref_phase','E')]:
-        ax=fig.add_subplot(gs[2,column]);panel(ax,letter,'Intake phase (h)' if metric=='total_phase' else 'Preference phase (h)')
+    for metric,letter in [('total_phase','D'),('pref_phase','E')]:
+        ax=fig.add_axes([.315,.431 if letter=='D' else .264,.137,.119 if letter=='D' else .109]);panel(ax,letter,'Intake phase' if metric=='total_phase' else 'Preference phase')
         for sex,color in [('F',PINK),('M',GRAY)]:
-            g=phase[phase.legacy_age_cohort & phase.Sex.eq(sex)];ax.scatter(g.Age,g[metric],s=14,c=color,alpha=.55,label=sex)
+            g=phase[phase.legacy_age_cohort & phase.Sex.eq(sex)];ax.scatter(g.Age,g[metric],s=8,c=color,alpha=.55,label=sex)
             trend=read('figure2DE_trend_lines');trend=trend[trend.metric.eq(metric)&trend.Sex.eq(sex)];ax.plot(trend.Age,trend['mean'],color=color,lw=1.3);ax.fill_between(trend.Age,trend.low,trend.high,color=color,alpha=.12,lw=0)
         ax.set_ylim(0,24);ax.set_yticks([0,12,24]);ax.set_xlabel('Age (days)');ax.set_ylabel('')
-        if letter=='D':sex_handles,sex_labels=ax.get_legend_handles_labels()
-    fig.legend(sex_handles,['Female','Male'],frameon=False,ncol=2,loc='center',bbox_to_anchor=(.515,gs[2,1:3].get_position(fig).y1+.044),handlelength=.7,columnspacing=1.)
-    ax=fig.add_subplot(gs[2,3]);panel(ax,'F','Bootstrap phase\nconcentration')
+        if letter=='D':
+            ax.set_xlabel('');ax.tick_params(labelbottom=False)
+            for x,symbol,color in [(.72,'♀',PINK),(.87,'♂','#111111')]:
+                ax.text(x,.025,symbol,color=color,ha='center',va='bottom',transform=ax.transAxes)
+    ax=fig.add_axes([.094,.264,.137,.109]);panel(ax,'F','Cross-correlation')
     curve=read('intake_preference_xcorr_summary');curve=curve[curve.scope.eq('All')].sort_values('lag_h')
     # +/-12h are the same periodic displacement, displayed at both boundaries.
     x=np.r_[curve.lag_h.to_numpy(),12];mean=np.r_[curve.mean_r.to_numpy(),curve.mean_r.iloc[0]]
@@ -146,10 +164,12 @@ def figure2(bins):
     ax.axhline(0,c='.65',lw=.7);ax.axvline(0,c='.65',ls='--',lw=.7)
     ax.plot(x,mean,'o-',c=BLUE,ms=2.1,lw=1.1)
     ax.set(xlim=(-12,12),ylim=(-.25,.25),xlabel='Lag (h)',ylabel='Mean r',xticks=[-12,0,12],yticks=[-.2,0,.2])
-    ax.text(.98,.96,'n = 113',transform=ax.transAxes,ha='right',va='top',fontsize=8)
+    if curve.n_animals.nunique()!=1:
+        raise ValueError('Fig 2F requires a common set of animals across lags')
+    ax.text(.98,.97,f'$n$ = {int(curve.n_animals.iloc[0])}',transform=ax.transAxes,ha='right',va='top',fontsize=8)
     summary=[]
     for i,sex in enumerate(['F','M']):
-        ax=fig.add_subplot(gs[3,2*i:2*i+2]);panel(ax,'G' if i==0 else 'H','Female' if sex=='F' else 'Male')
+        ax=fig.add_axes([.536+.238*i,.358,.19,.175]);panel(ax,'G' if i==0 else 'H','Female' if sex=='F' else 'Male')
         for x,y,color in [(0,0,'#ffffff'),(12,0,'#eeeeee'),(0,12,'#eeeeee'),(12,12,'#d3d3d3')]:ax.add_patch(Rectangle((x,y),12,12,facecolor=color,lw=0,zorder=0))
         ax.axvline(12,c='#aaa',ls=':',lw=.6);ax.axhline(12,c='#aaa',ls=':',lw=.6);ax.plot([0,24],[0,24],'--',c='gray',lw=.9)
         for a in AGE_ORDER:
@@ -160,18 +180,24 @@ def figure2(bins):
             for dx in [-24,0,24]:
                 for dy in [-24,0,24]:ax.add_patch(Ellipse((mx+dx,my+dy),4*sx,4*sy,fill=False,edgecolor=color,ls='--',lw=.9,alpha=.85))
             summary.append(dict(Sex=sex,age_group=a,n=len(g),intake_circular_mean_h=mx,preference_circular_mean_h=my,intake_wrapped_SEM_h=sx,preference_wrapped_SEM_h=sy))
-        ax.set(xlim=(0,24),ylim=(0,24),xlabel='Total intake\nacrophase (h)',ylabel='Preference\nacrophase (h)' if i==0 else '');ax.set_aspect('equal',adjustable='box');ax.set_xticks([0,12,24]);ax.set_yticks([0,12,24])
-        if i==0:
-            handles,labels=ax.get_legend_handles_labels();fig.legend(handles,labels,frameon=False,fontsize=8,loc='center',bbox_to_anchor=(.515,gs[3,:].get_position(fig).y1+.035),handlelength=.6,handletextpad=.4,ncol=4,columnspacing=.8)
+        ax.set(xlim=(0,24),ylim=(0,24),xlabel='Intake acrophase (h)',ylabel='Preference\nacrophase (h)' if i==0 else '');ax.set_aspect('equal',adjustable='box');ax.set_xticks([0,12,24]);ax.set_yticks([0,12,24])
     save_table(pd.DataFrame(summary),'figure2_phase_means_sem')
-    colors={'Control':'#ed9418','PA':'#ef5558','RF-morning':'#63c849','RF-afternoon':'#269b45'};markers={'Control':'o','PA':'*','RF-morning':'s','RF-afternoon':'^'}
-    bottom=gs[4,:].subgridspec(1,3,width_ratios=[1.15,1.1,1.1],wspace=.38);legend=fig.add_subplot(bottom[0]);legend.axis('off');legend.set(xlim=(0,1),ylim=(0,1));legend.text(.5,1.05,'Entrainment condition',fontsize=9,ha='center')
+    colors={'Control':'#f09200','PA':'#ff3030','RF-morning':'#22c51a','RF-afternoon':'#13762a'}
+    markers={'Control':'o','PA':'*','RF-morning':'s','RF-afternoon':'^'}
+    legend=fig.add_axes([.098,.035,.275,.137]);legend.axis('off');legend.set(xlim=(0,1),ylim=(0,1))
+    legend.text(0,1.07,'Entrainment condition',fontsize=9,ha='left')
     ph=read('figure2IJ_phase_points');comparisons=read('figure2IJ_tests')
+    if ph.duplicated(['inferred_animal_id','Condition_real']).any():
+        raise ValueError('Fig 2I-J requires one recording per animal and condition')
     for j,(condition,color) in enumerate(colors.items()):
-        yy=.91-j*.20;legend.scatter(.025,yy,c=color,marker=markers[condition],s=45,clip_on=False);legend.text(.12,yy,condition+'  n='+str(sum(ph.Condition_real.eq(condition))),va='center',fontsize=8)
-    legend.text(0,.09,'First session / condition.\nAll pairs versus Control.\nPA reference unverified.',fontsize=8,va='top')
+        count=ph.loc[ph.Condition_real.eq(condition),'inferred_animal_id'].nunique()
+        yy=.87-j*.20
+        legend.scatter(.035,yy,c=color,marker=markers[condition],s=45,clip_on=False)
+        legend.text(.12,yy,condition,va='center',fontsize=8)
+        legend.text(.68,yy,f'$n$ = {count}',va='center',fontsize=8)
+    legend.text(0,.015,'First session per condition',fontsize=8)
     for i,(col,letter,title) in enumerate([('total_phase','I','Total intake'),('pref_phase','J','Preference')]):
-        ax=fig.add_subplot(bottom[i+1],projection='polar');panel(ax,letter,title);polar(ax,[]);ax.set_ylim(0,1.27);ax.set_yticks([]);ax.set_yticklabels([]);ax.spines['polar'].set_visible(False);ax.grid(False)
+        ax=fig.add_axes([.474+.255*i,.064,.223,.166],projection='polar');panel(ax,letter,title);polar(ax,[]);ax.set_ylim(0,1.27);ax.set_yticks([]);ax.set_yticklabels([]);ax.spines['polar'].set_visible(False);ax.grid(False)
         for angle in np.arange(4)*np.pi/2:ax.plot([angle,angle],[0,1],color='#dddddd',lw=.6,zorder=0)
         theta=np.linspace(np.pi,2*np.pi,100);ax.fill_between(theta,0,1,color='#ededed',zorder=0);ax.plot(np.linspace(0,2*np.pi,200),np.ones(200),c='k',lw=.8)
         means={}
@@ -188,7 +214,7 @@ def figure2(bins):
             pair_labels.append(f'{short}: {stars(test.q_bh).replace("n.s.","ns")}')
         # Keep all three comparison results clear of mean vectors and the
         # individual phase points; each arc uses its condition's legend color.
-        ax.text(.5,-.29,'; '.join(pair_labels),transform=ax.transAxes,ha='center',va='top',fontsize=8,clip_on=False)
+        ax.text(.5,-.20,'; '.join(pair_labels),transform=ax.transAxes,ha='center',va='top',fontsize=8,clip_on=False)
     fig.text(.5,.008,'A/B: individuals and mean ± SEM. F: periodic cross-correlation, positive lag preference follows intake;95% simultaneous animal-bootstrap band.\nD/E and phase comparisons are descriptive.',ha='center',fontsize=8)
     save(fig,'Figure2')
 

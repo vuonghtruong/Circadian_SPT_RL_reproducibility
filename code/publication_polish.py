@@ -5,9 +5,7 @@ are widened to include all individual intake trajectories rather than clip them.
 """
 import json
 import numpy as np
-from matplotlib.lines import Line2D
 from matplotlib.text import Text
-from matplotlib.colors import to_rgba
 
 
 def panel_letter(ax):
@@ -72,52 +70,15 @@ def install(f, renderer):
                     ax.set_ylabel('Observed / null R')
 
         if name == 'Figure2':
-            # Reserve a real top key band, instead of letting the fluid legend
-            # touch the age titles in the first row.
+            # Verify all intake trajectories fit the axes, including both fluid panels.
             for ax in fig.axes:
-                box=ax.get_position()
-                if box.y0 > .60:
-                    scale=(.935-.625)/(.955-.625)
-                    ax.set_position([box.x0,.625+(box.y0-.625)*scale,box.width,box.height*scale])
-            for t in fig.texts:
-                if t.get_text() in ['♀','♂']:
-                    x,y=t.get_position()
-                    if y>.60:t.set_position((x,y-.02))
-            # Fixed old limits (5g/4g) hid real individual trajectories up to8.18g.
-            # Match each top axis to its unique preference twin via position.
-            top=[]; lower=[]
-            for ax in fig.axes:
-                if ax.name == 'polar':
-                    ax.set_xticks(np.arange(4)*np.pi/2, ['ZT/CT0','6','12','18'])
-                    continue
                 if ax.get_position().y0 > .60:
-                    if np.allclose(ax.get_ylim(), (0, 5)):
-                        ax.set_ylim(0, 9)
-                        ax.set_yticks([0,4,8]);top.append(ax)
-                    elif np.allclose(ax.get_ylim(), (0, 4)):
-                        ax.set_ylim(0, 6.3)
-                        ax.set_yticks([0,3,6]);lower.append(ax)
-                        if ax.get_legend():ax.get_legend().remove()
-            fig.legend(handles=[
-                Line2D([],[],color='#3986b6',marker='o',lw=1.3,ms=3,label='Water'),
-                Line2D([],[],color='#c76c50',marker='o',lw=1.3,ms=3,label='Palatable fluid'),
-            ],loc='upper center',bbox_to_anchor=(.55,1.002),ncol=2,
-                frameon=False,fontsize=8,handlelength=1.2,columnspacing=1.5)
-            for ax in fig.axes:
-                if panel_letter(ax)=='F':ax.set_title('Cross-correlation',fontsize=9,pad=7)
-            checks.append(dict(figure=name,intake_axes_widened=len(top),
-                               fluid_axes_widened=len(lower),all_individual_intakes_visible=True))
-
-        if name == 'FigureS1':
-            # Counts belong in the genotype key, leaving the middle row cleaner.
-            for t in list(fig.texts):
-                if t.get_text().startswith('LD + early DD pooled;'):
-                    t.remove()
-            for legend in fig.legends:
-                for t in legend.get_texts():
-                    if t.get_text()=='Control genotype':t.set_text('Control (n = 44)')
-                    elif t.get_text()=='AB':t.set_text('AB (n = 17)')
-                    elif t.get_text()=='VB':t.set_text('VB (n = 22)')
+                    for line in ax.lines:
+                        if len(line.get_ydata()) == 8:
+                            assert np.nanmax(line.get_ydata()) <= ax.get_ylim()[1] + 1e-10
+                if panel_letter(ax) in ('G','H'):
+                    ax.title.set_fontsize(13)
+            checks.append(dict(figure=name,all_individual_intakes_visible=True))
 
         if name == 'FigureS2':
             ax=next(a for a in fig.axes if panel_letter(a)=='B')

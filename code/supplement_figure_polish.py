@@ -30,6 +30,14 @@ def install(f, renderer):
         ax.set_xscale('log');ax.set_xticks([100,1000,10000],['100','1,000','10,000'])
         ax.minorticks_off();ax.set_xlabel(xlabel)
 
+    def winner_axis(ax, counts):
+        totals=counts.groupby('pseudo_count').n.sum()
+        if totals.nunique()!=1:
+            raise ValueError('Score scaling must use the same mice at each assumed count')
+        n=int(totals.iloc[0])
+        count_axis(ax,'Assumed score count')
+        ax.set(ylabel='Best-fit animals',ylim=(0,n),yticks=[0,n//2,n])
+
     def checks():
         fig,axs=f.plt.subplots(3,2,figsize=(175/25.4,205/25.4))
         fig.subplots_adjust(left=.12,right=.97,bottom=.17,top=.915,hspace=1.03,wspace=.64)
@@ -63,7 +71,7 @@ def install(f, renderer):
         for m in order:
             g=s[s.model.eq(m)].set_index('pseudo_count')[['n']].reindex([100,1000,10000],fill_value=0).reset_index()
             if len(g):ax.plot(g.pseudo_count,g.n,'o-',c=f.MODEL_COLOR[m],ms=3,lw=1.3)
-        count_axis(ax,'Assumed score count');ax.set(ylabel='Best-fit animals',ylim=(0,140),yticks=[0,70,140])
+        winner_axis(ax,s)
         ax=axs[2,0];axis(ax,'E','Model recovery')
         r=f.read('model_recovery');families=['bias','linear_bias','simple','reward','full']
         ct=f.pd.crosstab(r.true_model,r.selected_model).reindex(index=families,columns=families,fill_value=0)/20
@@ -91,7 +99,7 @@ def install(f, renderer):
         for m in order:
             g=data[data.model.eq(m)].set_index('pseudo_count')[['n']].reindex([100,1000,10000],fill_value=0).reset_index()
             if len(g):ax.plot(g.pseudo_count,g.n,'o-',c=f.MODEL_COLOR[m],ms=3,lw=1.3)
-        count_axis(ax,'Assumed score count');ax.set(ylabel='Best-fit animals',ylim=(0,140),yticks=[0,70,140])
+        winner_axis(ax,data)
         sample=f.read('latent_count_shape_refit_sensitivity')
         sine=sample[sample['shape'].eq('sine')];ids=sorted(sine.MouseID.unique())
         families=['bias','linear_bias','simple','reward','full']

@@ -355,10 +355,6 @@ NL10_20201015 - Saccharine preference test young .xlsx,local_level_state_space,6
 NL10_20201015 - Saccharine preference test young .xlsx,constant,6,2,0.004010997528924571,0.004194390076119937
 NL10_20201015 - Saccharine preference test young .xlsx,linear_drift,6,2,0.0018080047422677052,0.0018003947664420325
 NL10_20201015 - Saccharine preference test young .xlsx,24h_harmonic,6,2,0.010121323849156696,0.009793644296218446
-NL10_20201123 - sucrose preference test PA.xlsx,local_level_state_space,6,2,0.0034536018747009078,0.0032586118195865764
-NL10_20201123 - sucrose preference test PA.xlsx,constant,6,2,0.0035938912300144447,0.003364671642152009
-NL10_20201123 - sucrose preference test PA.xlsx,linear_drift,6,2,0.0033378403526548896,0.0032829383142231076
-NL10_20201123 - sucrose preference test PA.xlsx,24h_harmonic,6,2,0.005334289917508802,0.004851792278868888
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,local_level_state_space,6,2,0.02665927273173306,0.016979927753028857
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,constant,6,2,0.014317973376484407,0.00997823608195956
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,linear_drift,6,2,0.017596078812069055,0.02254872434134214
@@ -431,10 +427,6 @@ NL9_20201015 - Saccharine preference test young .xlsx,local_level_state_space,6,
 NL9_20201015 - Saccharine preference test young .xlsx,constant,6,2,8.444712905702448e-05,8.823725622687246e-05
 NL9_20201015 - Saccharine preference test young .xlsx,linear_drift,6,2,0.003292163116956002,0.003268467840845504
 NL9_20201015 - Saccharine preference test young .xlsx,24h_harmonic,6,2,0.0022867143646780126,0.0024716767561602203
-NL9_20201123 - sucrose preference test PA.xlsx,local_level_state_space,6,2,0.039253274139130205,0.04240468238782795
-NL9_20201123 - sucrose preference test PA.xlsx,constant,6,2,0.03766564063486469,0.03624137195120899
-NL9_20201123 - sucrose preference test PA.xlsx,linear_drift,6,2,0.060447851483537304,0.06997232803842364
-NL9_20201123 - sucrose preference test PA.xlsx,24h_harmonic,6,2,0.05519836172041562,0.051361682270201464
 NR10_20200421 - sucrose preference test AB DD .xlsx,local_level_state_space,5,2,0.08235935841840689,0.11067059214303418
 NR10_20200421 - sucrose preference test AB DD .xlsx,constant,5,2,0.020680515219340792,0.02689816774187061
 NR10_20200421 - sucrose preference test AB DD .xlsx,linear_drift,5,2,0.20828367139732484,0.18606396506755096

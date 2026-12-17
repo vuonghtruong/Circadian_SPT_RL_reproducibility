@@ -159,7 +159,7 @@ def nuisance_profiles(bins,table,selected):
 
 def phase_signature():
     paths=[OUT/'data/analysis_bins.csv',OUT/'results/corrected_expected_model_fits.csv',OUT/'results/model_selection.csv',OUT/'results/model_phase_selected_animals.csv',Path(__file__).parent/'models.py']
-    result={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    result={str(p.relative_to(OUT if p.is_relative_to(OUT) else ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     result['nuisance_profiles']=hashlib.sha256(inspect.getsource(nuisance_profiles).encode()).hexdigest()
     return result
 
@@ -182,6 +182,11 @@ def summarize_profiles(profiles,selected):
                 saved_fit_outside_2_score=2*N*(saved-best)>2+1e-8,
                 schedule_unresolved=baseline.schedule_unresolved))
     out=pd.DataFrame(rows);save_table(out,'model_phase_profile_support')
+    summary=out[~out.schedule_unresolved].groupby('N_score').agg(
+        n=('MouseID','size'),median_coarse_support_h=('coarse_near_optimal_hours','median'),
+        n_alternative_over_6h=('has_near_optimal_phase_over_6h_from_saved','sum'),
+        n_saved_outside_2_score=('saved_fit_outside_2_score','sum')).reset_index()
+    save_table(summary,'model_phase_support_summary')
     print(out[out.N_score.eq(1000)].agg({'coarse_near_optimal_hours':'median','has_near_optimal_phase_over_6h_from_saved':'sum','saved_fit_outside_2_score':'sum','improvement_in_score':'max'}).to_dict(),flush=True)
     return out
 

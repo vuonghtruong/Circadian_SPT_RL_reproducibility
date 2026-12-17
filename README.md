@@ -30,7 +30,7 @@ Regenerate figures and tables using the saved fitted parameters:
 python reproduce.py
 ```
 
-Run `python reproduce.py lag` to reproduce the Fig 2F low-intake analysis in `recomputed/lag/results/figure2f_low_intake.csv`.
+Run `python reproduce.py statistics` to recompute the statistical results from the combined data and saved fits. Use `python reproduce.py lag` for the Fig 2F correlations and paired comparisons with zero lag at each intake cutoff. Results are written under `recomputed/`.
 
 Refit from the combined dataset and check agreement with the saved parameters:
 

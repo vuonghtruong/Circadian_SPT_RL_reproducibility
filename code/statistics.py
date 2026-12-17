@@ -101,12 +101,15 @@ def compute_statistics(bins):
     dn=[];paired=[]
     for cohort,g in [('age_figures',bins[bins.legacy_age_cohort]),('all_palatable',bins[bins.palatable_cohort]),('modeling',bins[bins.modeling_cohort])]:
         for metric in METRICS:
-            x=g.groupby(['MouseID','phase'])[metric].mean().unstack().dropna();d=x.Night-x.Day;n=len(d)
+            sessions=g.groupby(['MouseID','phase'])[metric].mean().unstack().dropna()
+            ids=g.groupby('MouseID').inferred_animal_id.first()
+            x=sessions.groupby(ids).mean()
+            d=x.Night-x.Day;n=len(d)
             t,p=stats.ttest_rel(x.Day,x.Night);crit=stats.t.ppf(.975,n-1)
             dn.append(dict(cohort=cohort,metric=metric,n=n,day_mean=x.Day.mean(),night_mean=x.Night.mean(),night_minus_day=d.mean(),
                 ci_low=d.mean()-crit*stats.sem(d),ci_high=d.mean()+crit*stats.sem(d),t_day_minus_night=t,p=p,dz=d.mean()/d.std(ddof=1),
                 wilcoxon_p=stats.wilcoxon(d).pvalue if np.any(d) else 1.))
-            paired.append(x.reset_index().assign(cohort=cohort,metric=metric))
+            paired.append(sessions.reset_index().assign(cohort=cohort,metric=metric))
     dn=pd.DataFrame(dn);dn['q']=dn.groupby('cohort').p.transform(bh);save_table(dn,'day_night_tests');save_table(pd.concat(paired),'day_night_by_session')
     # Ratio of sums is reported separately from the arithmetic mean of ratios.
     sums=bins.groupby(['MouseID','phase'])[['reward_g','total_g']].sum();sums['ratio_of_sums']=sums.reward_g/sums.total_g.replace(0,np.nan)

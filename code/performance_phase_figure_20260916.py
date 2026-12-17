@@ -36,6 +36,6 @@ def build():
         error=np.median(abs(wrap_hours(g[y]-g.observed_preference_phase_h)))
         ax.text(.03,.97,f'n={len(g)}; median error {error:.2f} h',va='top',transform=ax.transAxes,fontsize=8,bbox=dict(facecolor='white',edgecolor='none',alpha=.85,pad=1))
     fig.text(.55,.987,'Model fit, prediction and the limits of latent phase interpretation',ha='center',va='top',fontsize=10)
-    fig.text(.5,.012,'A–C: 140 animals; bars are animal-bootstrap 95% intervals. NS: no switch. D–F: PA excluded; DD uses prior reference time. E/F use saved fits; phase alignment is descriptive on fitted data.',ha='center',fontsize=8)
+    fig.text(.5,.012,f'A–C: {int(ins.n_animals.iloc[0])} animals; bars are animal-bootstrap 95% intervals. NS: no switch. D–F: PA excluded; DD uses prior reference time. E/F use saved fits; phase alignment is descriptive on fitted data.',ha='center',fontsize=8)
     save(fig,'Figure4')
 

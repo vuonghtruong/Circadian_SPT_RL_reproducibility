@@ -355,10 +355,6 @@ NL10_20201015 - Saccharine preference test young .xlsx,constant,8,0.007179875365
 NL10_20201015 - Saccharine preference test young .xlsx,linear_drift,8,0.007704530302175248,0.007608762325422038
 NL10_20201015 - Saccharine preference test young .xlsx,day_night_step,8,0.007670966388300263,0.007029002791816976
 NL10_20201015 - Saccharine preference test young .xlsx,24h_harmonic,8,0.007443802671190856,0.007270772639507395
-NL10_20201123 - sucrose preference test PA.xlsx,constant,8,0.00623787987877995,0.006369811210139302
-NL10_20201123 - sucrose preference test PA.xlsx,linear_drift,8,0.008676148356396206,0.009279327929987322
-NL10_20201123 - sucrose preference test PA.xlsx,day_night_step,8,0.008408620143773993,0.008663014738985918
-NL10_20201123 - sucrose preference test PA.xlsx,24h_harmonic,8,0.0120380308254655,0.012153421927497295
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,constant,8,0.03945232521699983,0.021771319231544482
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,linear_drift,8,0.04876560864367901,0.03195071822327873
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,day_night_step,8,0.04799672811890917,0.027606855609182704
@@ -431,10 +427,6 @@ NL9_20201015 - Saccharine preference test young .xlsx,constant,8,0.0019670485438
 NL9_20201015 - Saccharine preference test young .xlsx,linear_drift,8,0.0021778748647682273,0.0026294017926016874
 NL9_20201015 - Saccharine preference test young .xlsx,day_night_step,8,0.002417391090515999,0.0030635479926051645
 NL9_20201015 - Saccharine preference test young .xlsx,24h_harmonic,8,0.003007101838859087,0.0037834554692663157
-NL9_20201123 - sucrose preference test PA.xlsx,constant,8,0.026894620558201975,0.027833340701831848
-NL9_20201123 - sucrose preference test PA.xlsx,linear_drift,8,0.03384219998828786,0.03939718044361735
-NL9_20201123 - sucrose preference test PA.xlsx,day_night_step,8,0.03605843628992389,0.0387461989121961
-NL9_20201123 - sucrose preference test PA.xlsx,24h_harmonic,8,0.04968415232696872,0.05514860996685794
 NR10_20200421 - sucrose preference test AB DD .xlsx,constant,7,0.1549836691210368,0.14603698189619635
 NR10_20200421 - sucrose preference test AB DD .xlsx,linear_drift,7,0.23939468307428613,0.16460370359410723
 NR10_20200421 - sucrose preference test AB DD .xlsx,day_night_step,7,0.1710588048978779,0.05966764863506398

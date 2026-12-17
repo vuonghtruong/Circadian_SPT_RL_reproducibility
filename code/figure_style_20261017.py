@@ -76,21 +76,6 @@ def install_compact_style():
         ("'Observed R / mean null R'", "'Observed / null R'"),
         ("ax.set_ylim(.001,1);ax.legend(frameon=False)", "ax.set_ylim(.001,1);ax.legend(frameon=False,ncol=2,loc='upper left',handlelength=.8,handletextpad=.3,columnspacing=.6)"),
         ("f'{sex}, {a.replace(\"EarlyMid\",\"Early-mid\")} (n={g.MouseID.nunique()})'", "f'{sex}, {a.replace(\"EarlyMid\",\"Early-mid\")}\\n(n={g.MouseID.nunique()})'")])
-    replace_function(f,'figure2',[
-        ("top=.955,bottom=.625,hspace=.43,wspace=.32", "top=.955,bottom=.625,hspace=.55,wspace=.32"),
-        ("hspace=.20", "hspace=.27"),
-        ("[.085,.425,.14,.095]", "[.085,.42,.14,.095]"),
-        ("[.305,.425 if letter=='D' else .265,.14,.105]", "[.305,.42 if letter=='D' else .26,.14,.105]"),
-        ("[.085,.265,.14,.105]", "[.085,.26,.14,.105]"),
-        ("bbox_to_anchor=(.35,.568)", "bbox_to_anchor=(.35,.57)"),
-        ("bbox_to_anchor=(.746,.557)", "bbox_to_anchor=(.746,.565)"),
-        ("[.45+.295*i,.048,.225,.18]", "[.45+.295*i,.065,.225,.165]"),
-        ("ax.text(.5,-.18", "ax.text(.5,-.20"),
-        ("[.535+.25*i,.335,.195,.195]", "[.535+.25*i,.325,.195,.195]"),
-        ("'Total intake\\nacrophase (h)'", "'Intake acrophase (h)'"),
-        ("[.085,.045,.29,.145]", "[.085,.035,.29,.16]"),
-        ("'RF-morning':'#63c849','RF-afternoon':'#269b45'", "'RF-morning':'#77aa50','RF-afternoon':'#397c4e'"),
-        ("'Control':'#ed9418','PA':'#ef5558'", "'Control':'#dba03f','PA':'#c96565'")])
     replace_function(f,'figure3',[
         ("hspace=1.00,wspace=1.2", "hspace=1.15,wspace=1.2"),
         ("height_ratios=[1,1,1,1.2,1.25,1.25]", "height_ratios=[1.1,.75,.75,1.2,1.25,1.25]"),
@@ -216,31 +201,6 @@ def install_style():
       ("bottom=.085,top=.94,hspace=.8,wspace=.40","bottom=.075,top=.94,hspace=.77,wspace=.43"),
       ("ax.text(.5,.02,'BH FDR vs water',transform=ax.transAxes,ha='center',fontsize=8)",""),
       ("ax.set_ylabel('')\n            s=g.groupby", "ax.set_ylabel('');ax.set_yticks([0,.5,1]);ax.tick_params(labelleft=sex=='F')\n            s=g.groupby")])
-    # Explicit compact placement mirrors the submitted C/F-D/E-G/H layout.
-    replace_function(f,'figure2',[
-      ("gs=fig.add_gridspec(5,4,height_ratios=[1.65,1.65,1.25,2.4,1.65],left=.10,right=.91,top=.955,bottom=.09,hspace=.95,wspace=.72)",
-       "gs=fig.add_gridspec(2,4,left=.085,right=.93,top=.955,bottom=.625,hspace=.43,wspace=.32)"),
-      ("cell=top[j].subgridspec(2,1,height_ratios=[1,.8],hspace=.12)","cell=top[j].subgridspec(2,1,height_ratios=[1,.65],hspace=.20)"),
-      ("f'{a.replace(\"EarlyMid\",\"Early-mid\")}\\n{sex}, n={g.MouseID.nunique()}'","f'{a.replace(\"EarlyMid\",\"Early-mid\")} ({g.MouseID.nunique()})'"),
-      ("ax.set_ylim(0,5);twin", "ax.set_ylim(0,5);ax.set_yticks([0,2,4]);twin"),
-      ("if j:ax.tick_params(labelleft=False)","if j:ax.tick_params(labelleft=False)"),
-      ("lower.legend(frameon=False,fontsize=8,loc='upper left',handlelength=1,handletextpad=.3,labelspacing=.15)","lower.legend(frameon=False,fontsize=8,loc='upper left',handlelength=.8,handletextpad=.2,labelspacing=.05,ncol=2,columnspacing=.4)"),
-      ("if j:lower.tick_params(labelleft=False)", "if j:lower.tick_params(labelleft=False)\n            if row==0:lower.set_xlabel('')"),
-      ("ax=fig.add_subplot(gs[2,0]);panel(ax,'C',f'Day/night (n={int(daytests.loc[\"total_g\",\"n\"])})')", "ax=fig.add_axes([.085,.425,.14,.095]);panel(ax,'C','Day / night')"),
-      ("ax=fig.add_subplot(gs[2,column]);panel(ax,letter,'Intake phase (h)' if metric=='total_phase' else 'Preference phase (h)')", "ax=fig.add_axes([.305,.425 if letter=='D' else .265,.14,.105]);panel(ax,letter,'Intake phase' if metric=='total_phase' else 'Preference phase')"),
-      ("if letter=='D':sex_handles,sex_labels=ax.get_legend_handles_labels()", "if letter=='D':sex_handles,sex_labels=ax.get_legend_handles_labels();ax.set_xlabel('');ax.tick_params(labelbottom=False)"),
-      ("s=14,c=color,alpha=.55,label=sex", "s=8,c=color,alpha=.55,label=sex"),
-      ("fig.legend(sex_handles,['Female','Male'],frameon=False,ncol=2,loc='center',bbox_to_anchor=(.515,gs[2,1:3].get_position(fig).y1+.044),handlelength=.7,columnspacing=1.)", "fig.legend(sex_handles,['Female','Male'],frameon=False,ncol=2,loc='center',bbox_to_anchor=(.35,.568),handlelength=.6,columnspacing=.8)"),
-      ("ax=fig.add_subplot(gs[2,3]);panel(ax,'F','Bootstrap phase\\nconcentration')", "ax=fig.add_axes([.085,.265,.14,.105]);panel(ax,'F','Cross-corr.')"),
-      ("ax=fig.add_subplot(gs[3,2*i:2*i+2]);panel(ax,'G' if i==0 else 'H','Female' if sex=='F' else 'Male')", "ax=fig.add_axes([.535+.25*i,.335,.195,.195]);panel(ax,'G' if i==0 else 'H','Female' if sex=='F' else 'Male')"),
-      ("bbox_to_anchor=(.515,gs[3,:].get_position(fig).y1+.035),handlelength=.6,handletextpad=.4,ncol=4,columnspacing=.8", "bbox_to_anchor=(.746,.557),handlelength=.5,handletextpad=.3,ncol=2,columnspacing=.9"),
-      ("bottom=gs[4,:].subgridspec(1,3,width_ratios=[1.15,1.1,1.1],wspace=.38);legend=fig.add_subplot(bottom[0])", "legend=fig.add_axes([.085,.045,.29,.145])"),
-      ("legend.text(.5,1.05,'Entrainment condition',fontsize=9,ha='center')", "legend.text(.5,1.05,'Entrainment condition',fontsize=9,ha='center')"),
-      ("legend.text(0,.09,'First session / condition.\\nAll pairs versus Control.\\nPA reference unverified.',fontsize=8,va='top')", "legend.text(0,.045,'First session / condition',fontsize=8,va='top')"),
-      ("ax=fig.add_subplot(bottom[i+1],projection='polar')", "ax=fig.add_axes([.45+.295*i,.048,.225,.18],projection='polar')"),
-      ("ax.set_ylim(0,1.27);ax.set_yticks([])", "ax.set_ylim(0,1.27);ax.tick_params(axis='x',pad=1);ax.set_yticks([])"),
-      ("ax.text(.5,-.29,'; '.join(pair_labels)", "ax.text(.5,-.18,'; '.join(pair_labels)"),
-      ("save(fig,'Figure2')", "fig.text(.012,.89,'Female',rotation=90,ha='center',va='center',color=PINK,fontsize=9)\n    fig.text(.012,.705,'Male',rotation=90,ha='center',va='center',color=GRAY,fontsize=9)\n    save(fig,'Figure2')")])
     replace_function(f,'figure3',[
       ("bottom=.105,hspace=.95,wspace=1.2", "bottom=.07,hspace=1.00,wspace=1.2"),
       ("ax.set_xticks(np.arange(0,25,3))", "ax.set_xticks([0,6,12,18,24])"),

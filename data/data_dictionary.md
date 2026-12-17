@@ -9,11 +9,11 @@ The CSV is the single interval-level analysis dataframe. One row represents one 
 | Fields | Meaning / units |
 |---|---|
 | MouseID, Mouse, File | Unique session key, local cage label, original workbook name. Never merge across sessions using Mouse alone. |
-| inferred_animal_id, identity_basis | Cross-session animal grouping and the evidence used. Genotype conflicts remain separate. |
+| inferred_animal_id, identity_basis | Cross-session animal grouping and the evidence used. Unresolved genotype conflicts remain separate. For AB'P-F8 and AB'P-F9, each mouse links the 2020-10-15 saccharin test and the 2020-11-23 sucrose test. Both tests contribute to repeated-measures analyses. Only the October test enters modeling. |
 | experiment_date, inferred_birth_date, recorded_birth_date | Filename date, date inferred from effective analysis age, and parsed raw registry DOB. Disagreements are retained. |
 | Sex, Age | Effective analysis sex and age (days), taken from the raw animal register where available at the author's instruction. Notebook fallback is explicitly labelled. |
 | Sex_notebook, Age_notebook, sex_source, age_source, demographic_resolution | Preserved original notebook values and the source/resolution applied to each effective field. |
-| Genotype, Condition, Condition_real | Preserved notebook/combined metadata. Condition_real groups control/PA/RF conditions. |
+| Genotype, Condition, Condition_real | Genotype denotes the analysis group. Both tests for each linked mouse use the verified AVP-Bmal1 group (AB). Condition_real groups control/PA/RF conditions. |
 | age_group | Young ≤180 d, early middle 181–300 d, middle 301–450 d, old >450 d; <60 d is Juvenile. |
 | Time_start, Time_end | Nominal clock hours, unwrapped beyond 24 in chronological session order. |
 | ZT | Interval-center hour relative to recorded reference zero, wrapped to [0,24). DD uses prior reference time, not measured free-running circadian phase. |

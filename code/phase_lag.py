@@ -47,7 +47,7 @@ def cross_corr(x,y):
     return np.array([np.dot(x,np.roll(y,-k))/den for k in range(-4,4)])
 
 def low_intake_sensitivity(profiles, dest):
-    """Fig 2F. Mask pairs without compressing time, using the archived animal IDs."""
+    """Fig 2F. Mask pairs without compressing time, using linked animal IDs."""
     lags = np.arange(-4, 4)
     rows = []
     for cutoff in (0., 0.05, 0.10, 0.25, 0.50, 1.00):
@@ -75,12 +75,21 @@ def low_intake_sensitivity(profiles, dest):
         mean = z.mean(axis=0)
         idx = np.random.default_rng(SEED + n).integers(0, n, size=(REPEATS, n))
         # Simultaneous 95% interval over lags, separately for each cutoff.
-        width = np.quantile(np.max(abs(z[idx].mean(axis=1) - mean), axis=1), 0.95)
-        for lag, r in zip(lags, mean):
+        boot = z[idx].mean(axis=1)
+        width = np.quantile(np.max(abs(boot - mean), axis=1), 0.95)
+        # Subtract zero lag within each bootstrap sample to preserve pairing.
+        zero = np.flatnonzero(lags == 0)[0]
+        difference = mean - mean[zero]
+        diff_boot = boot - boot[:, [zero]]
+        diff_width = np.quantile(np.max(abs(diff_boot - difference), axis=1), 0.95)
+        for j, (lag, r) in enumerate(zip(lags, mean)):
             rows.append(dict(exclude_at_or_below_g=cutoff, lag_h=3 * lag,
                              n_animal_ids=n, n_sessions=sum(map(len, groups.values())),
                              mean_r=r, simultaneous_low=max(-1, r - width),
-                             simultaneous_high=min(1, r + width)))
+                             simultaneous_high=min(1, r + width),
+                             r_difference_vs_zero_lag=difference[j],
+                             difference_simultaneous_low=difference[j]-diff_width,
+                             difference_simultaneous_high=difference[j]+diff_width))
     pd.DataFrame(rows).to_csv(dest / 'figure2f_low_intake.csv', index=False)
 
 
@@ -93,7 +102,7 @@ def main(base,dest):
     primary.to_csv(dest/'figure2F_paired_lag_sessions.csv',index=False)
     units.to_csv(dest/'figure2F_paired_lag_animals.csv',index=False)
     bins=pd.read_csv(base/'data/analysis_bins.csv')
-    dates=bins.groupby('MouseID').Time_start.min()
+    dates=pd.to_datetime(bins.groupby('MouseID').experiment_date.min())
     earliest=primary.assign(session_start=primary.MouseID.map(dates)).sort_values(['session_start','MouseID']).drop_duplicates('inferred_animal_id')
     scopes=[('Control_age_all',units),('Control_age_F',units[units.Sex.eq('F')]),('Control_age_M',units[units.Sex.eq('M')]),
         ('Control_age_earliest',animal_vectors(earliest)),

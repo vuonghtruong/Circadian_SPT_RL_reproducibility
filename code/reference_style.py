@@ -98,23 +98,30 @@ def figure1(fig):
     for x,value,color in [(.47,'♀',PINK),(.83,'♂','#111111')]:bold_symbol(fig.text(x,.972,value,ha='center',va='center',fontsize=18,color=color))
 
 def figure2(fig):
-    for t in fig.texts:
-        if t.get_text() in ['Female','Male']:
-            female=t.get_text()=='Female';t.set_text('♀' if female else '♂');t.set_rotation(0);t.set_fontsize(16);t.set_color(PINK if female else '#111111');t.set_position((.026,.967 if female else .785));bold_symbol(t)
-    for value,sex in [('G','♀'),('H','♂')]:
-        ax=axis_by_letter(fig,value);ax.set_title(sex,fontsize=17,color=PINK if sex=='♀' else '#111111',pad=9);bold_symbol(ax.title)
-    for legend in fig.legends:
-        for t in legend.get_texts():
-            if t.get_text() in ['Female','Male']:
-                female=t.get_text()=='Female';t.set_text('♀' if female else '♂');t.set_color(PINK if female else '#111111');t.set_fontsize(12);bold_symbol(t)
-    for value in ['I','J']:
-        ax=axis_by_letter(fig,value);ax.set_xticks(np.arange(4)*np.pi/2,['ZT0','6','12','18'])
-    condition_colors={'Control':'#f09200','PA':'#ff3030','RF-morning':'#22c51a','RF-afternoon':'#13762a'}
+    # Each age title carries its color key for the corresponding points in G and H.
     for ax in fig.axes:
-        if any(t.get_text()=='Entrainment condition' for t in ax.texts):
-            for t in ax.texts:
-                for condition,color in condition_colors.items():
-                    if t.get_text().startswith(condition+' '):t.set_color(color)
+        if hasattr(ax,'_age_color'):
+            title=ax.get_title()
+            width=fig.canvas.get_renderer().get_text_width_height_descent(title,ax.title.get_fontproperties(),False)[0]
+            ax.annotate('●',xy=(.5,1),xycoords='axes fraction',
+                xytext=(-width*36/fig.dpi-5,7),textcoords='offset points',
+                ha='center',va='bottom',color=ax._age_color,fontsize=9)
+        for t in ax.texts:
+            if t.get_text() in ['♀','♂']:
+                bold_symbol(t);t.set_fontsize(10)
+    for letter,sex in [('A','♀'),('B','♂')]:
+        ax=axis_by_letter(fig,letter)
+        label=next(t for t in ax.texts if getattr(t,'_panel_letter',False))
+        label.set_transform(fig.transFigure);label.set_position((.026,ax.get_position().y1+.008))
+        bold_symbol(fig.text(.069,ax.get_position().y1+.009,sex,color=PINK if sex=='♀' else '#111111',
+                             ha='center',va='bottom',fontsize=12))
+    for value,sex in [('G','♀'),('H','♂')]:
+        ax=axis_by_letter(fig,value)
+        label=next(t for t in ax.texts if getattr(t,'_panel_letter',False))
+        label.set_transform(fig.transFigure);label.set_position((ax.get_position().x0-.032,.56))
+        ax.set_title(sex,fontsize=13,color=PINK if sex=='♀' else '#111111',pad=8);bold_symbol(ax.title)
+    for value in ['I','J']:
+        ax=axis_by_letter(fig,value);ax.set_xticks(np.arange(4)*np.pi/2,['ZT/CT0','6','12','18'])
 
 def figure3(fig):
     # More room for all eight model rows, while keeping the figure below A4 height.
@@ -194,9 +201,6 @@ def install(f,renderer):
     f.BLUE=BLUE;f.ORANGE=ORANGE;f.PINK=PINK;f.GRAY=GRAY
     f.AGE_COLOR={'Young':'#ec8d2e','EarlyMid':'#9290bc','Mid':'#d95ca5','Old':'#78a23d'}
     f.MODEL_COLOR.update(MODEL_COLORS)
-    renderer['replace_function'](f,'figure2',[
-        ("'Control':'#dba03f','PA':'#c96565'", "'Control':'#f09200','PA':'#ff3030'"),
-        ("'RF-morning':'#77aa50','RF-afternoon':'#397c4e'", "'RF-morning':'#22c51a','RF-afternoon':'#13762a'")])
     renderer['HEIGHT_MM'].update({'Figure1':150,'Figure2':195,'Figure3':180,'Figure4':180})
     original_prepare=renderer['prepare']
     def prepare(fig,name):

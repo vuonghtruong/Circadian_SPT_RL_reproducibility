@@ -1556,7 +1556,6 @@ L9_20200421 - sucrose preference test Male DD.xlsx,0.8999999999999986,2.11499999
 L9_20200609 - sucrose preference test LD .xlsx,3.714999999999998,3.6950000000000003,modeling,total_g
 NL10_20200421 - sucrose preference test old VB DD SPT.xlsx,1.8750000000000036,1.8349999999999973,modeling,total_g
 NL10_20201015 - Saccharine preference test young .xlsx,2.3269999999999964,2.5335,modeling,total_g
-NL10_20201123 - sucrose preference test PA.xlsx,2.540249999999997,2.9002499999999998,modeling,total_g
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,1.0300000000000011,1.4749999999999979,modeling,total_g
 NL1_20201015 - Saccharine preference test young .xlsx,1.4897500000000008,2.8472500000000025,modeling,total_g
 NL2_20200421 - sucrose preference test old VB DD SPT.xlsx,2.055,1.3999999999999986,modeling,total_g
@@ -1575,7 +1574,6 @@ NL8_20200421 - sucrose preference test old VB DD SPT.xlsx,1.2899999999999991,1.6
 NL8_20201015 - Saccharine preference test young .xlsx,2.567499999999999,3.4845000000000006,modeling,total_g
 NL9_20200421 - sucrose preference test old VB DD SPT.xlsx,1.0,1.5599999999999987,modeling,total_g
 NL9_20201015 - Saccharine preference test young .xlsx,2.322249999999997,3.021000000000001,modeling,total_g
-NL9_20201123 - sucrose preference test PA.xlsx,2.9185000000000016,2.562000000000001,modeling,total_g
 NR10_20200421 - sucrose preference test AB DD .xlsx,1.2199999999999989,1.995000000000001,modeling,total_g
 NR1_20200421 - sucrose preference test AB DD .xlsx,1.5250000000000021,2.555,modeling,total_g
 NR2_20200421 - sucrose preference test AB DD .xlsx,1.4600000000000009,1.8549999999999969,modeling,total_g
@@ -1696,7 +1694,6 @@ L9_20200421 - sucrose preference test Male DD.xlsx,0.45949546485260806,0.4896008
 L9_20200609 - sucrose preference test LD .xlsx,0.559021222403647,0.697532646381751,modeling,preference
 NL10_20200421 - sucrose preference test old VB DD SPT.xlsx,0.48041547749478386,0.6138357458065058,modeling,preference
 NL10_20201015 - Saccharine preference test young .xlsx,0.7083613621128586,0.771893581517691,modeling,preference
-NL10_20201123 - sucrose preference test PA.xlsx,0.6570417714567267,0.659975701375255,modeling,preference
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,0.7864245129870154,0.8095011377457481,modeling,preference
 NL1_20201015 - Saccharine preference test young .xlsx,0.6294922858591689,0.7334948775113512,modeling,preference
 NL2_20200421 - sucrose preference test old VB DD SPT.xlsx,0.1915009932989365,0.07105263157894665,modeling,preference
@@ -1715,7 +1712,6 @@ NL8_20200421 - sucrose preference test old VB DD SPT.xlsx,0.8533163265306133,0.8
 NL8_20201015 - Saccharine preference test young .xlsx,0.6932226968784205,0.7204501860954912,modeling,preference
 NL9_20200421 - sucrose preference test old VB DD SPT.xlsx,0.9018317853457187,0.9031385281385285,modeling,preference
 NL9_20201015 - Saccharine preference test young .xlsx,0.6375211239860304,0.6701429629984108,modeling,preference
-NL9_20201123 - sucrose preference test PA.xlsx,0.30293137099107076,0.2540625979013317,modeling,preference
 NR10_20200421 - sucrose preference test AB DD .xlsx,0.33739837398374045,0.5094648116641967,modeling,preference
 NR1_20200421 - sucrose preference test AB DD .xlsx,0.8506130666244047,0.7058694235492694,modeling,preference
 NR2_20200421 - sucrose preference test AB DD .xlsx,0.6174751131221732,0.8645074727105165,modeling,preference
@@ -1836,7 +1832,6 @@ L9_20200421 - sucrose preference test Male DD.xlsx,0.48499999999999943,1.3099999
 L9_20200609 - sucrose preference test LD .xlsx,2.115,2.5150000000000006,modeling,reward_g
 NL10_20200421 - sucrose preference test old VB DD SPT.xlsx,0.9400000000000013,1.1099999999999994,modeling,reward_g
 NL10_20201015 - Saccharine preference test young .xlsx,1.6214999999999993,1.9597499999999997,modeling,reward_g
-NL10_20201123 - sucrose preference test PA.xlsx,1.6724999999999994,1.904,modeling,reward_g
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,0.8850000000000016,1.2449999999999974,modeling,reward_g
 NL1_20201015 - Saccharine preference test young .xlsx,0.9439999999999991,2.053250000000002,modeling,reward_g
 NL2_20200421 - sucrose preference test old VB DD SPT.xlsx,0.3049999999999997,0.134999999999998,modeling,reward_g
@@ -1855,7 +1850,6 @@ NL8_20200421 - sucrose preference test old VB DD SPT.xlsx,1.0899999999999999,1.4
 NL8_20201015 - Saccharine preference test young .xlsx,1.7914999999999992,2.4582499999999996,modeling,reward_g
 NL9_20200421 - sucrose preference test old VB DD SPT.xlsx,0.9050000000000011,1.3299999999999983,modeling,reward_g
 NL9_20201015 - Saccharine preference test young .xlsx,1.4914999999999985,1.996500000000001,modeling,reward_g
-NL9_20201123 - sucrose preference test PA.xlsx,0.8112500000000011,0.6050000000000004,modeling,reward_g
 NR10_20200421 - sucrose preference test AB DD .xlsx,0.09499999999999885,1.120000000000001,modeling,reward_g
 NR1_20200421 - sucrose preference test AB DD .xlsx,1.2600000000000016,1.7349999999999997,modeling,reward_g
 NR2_20200421 - sucrose preference test AB DD .xlsx,1.0350000000000001,1.634999999999998,modeling,reward_g
@@ -1976,7 +1970,6 @@ L9_20200421 - sucrose preference test Male DD.xlsx,0.41499999999999915,0.8049999
 L9_20200609 - sucrose preference test LD .xlsx,1.5999999999999979,1.1799999999999997,modeling,water_g
 NL10_20200421 - sucrose preference test old VB DD SPT.xlsx,0.9350000000000023,0.7249999999999979,modeling,water_g
 NL10_20201015 - Saccharine preference test young .xlsx,0.7054999999999971,0.5737500000000004,modeling,water_g
-NL10_20201123 - sucrose preference test PA.xlsx,0.8677499999999974,0.9962499999999999,modeling,water_g
 NL1_20200421 - sucrose preference test old VB DD SPT.xlsx,0.14499999999999955,0.23000000000000037,modeling,water_g
 NL1_20201015 - Saccharine preference test young .xlsx,0.5457500000000017,0.7940000000000005,modeling,water_g
 NL2_20200421 - sucrose preference test old VB DD SPT.xlsx,1.75,1.2650000000000006,modeling,water_g
@@ -1995,7 +1988,6 @@ NL8_20200421 - sucrose preference test old VB DD SPT.xlsx,0.1999999999999993,0.1
 NL8_20201015 - Saccharine preference test young .xlsx,0.7759999999999997,1.026250000000001,modeling,water_g
 NL9_20200421 - sucrose preference test old VB DD SPT.xlsx,0.09499999999999885,0.2300000000000004,modeling,water_g
 NL9_20201015 - Saccharine preference test young .xlsx,0.8307499999999984,1.0244999999999997,modeling,water_g
-NL9_20201123 - sucrose preference test PA.xlsx,2.107250000000001,1.9570000000000007,modeling,water_g
 NR10_20200421 - sucrose preference test AB DD .xlsx,1.125,0.875,modeling,water_g
 NR1_20200421 - sucrose preference test AB DD .xlsx,0.26500000000000057,0.8200000000000003,modeling,water_g
 NR2_20200421 - sucrose preference test AB DD .xlsx,0.4250000000000007,0.21999999999999886,modeling,water_g

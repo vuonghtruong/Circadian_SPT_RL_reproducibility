@@ -15,12 +15,14 @@ def build(base,dest):
     fig,axs=plt.subplots(1,2,figsize=(175/25.4,85/25.4),gridspec_kw={'width_ratios':[1.05,1]})
     fig.subplots_adjust(left=.17,right=.98,top=.86,bottom=.25,wspace=.48)
     ax=axs[0];rg=np.random.default_rng(20261027)
+    labels=[]
     for y,(scope,label,color) in enumerate([('Control_age_all','All','#3478a3'),('Control_age_F','Female','#b8679f'),('Control_age_M','Male','#555555')]):
         g=units if label=='All' else units[units.Sex.eq('F' if label=='Female' else 'M')]
         s=summary.loc[scope]
+        labels.append(f'{label} ({int(s.n_animals)})')
         ax.scatter(g.lag_h,y+rg.uniform(-.15,.15,len(g)),s=6,alpha=.25,c=color,lw=0)
         ax.errorbar(s.mean_lag_h,y,xerr=[[s.mean_lag_h-s.ci_low_h],[s.ci_high_h-s.mean_lag_h]],fmt='o',c='k',mfc='white',ms=4,lw=1.5,capsize=3,zorder=4)
-    ax.axvline(0,c='.55',ls='--',lw=.8);ax.set(yticks=[0,1,2],yticklabels=['All (113)','Female (52)','Male (61)'],ylim=(2.6,-.6),xlim=(-12,12),xticks=[-12,-6,0,6,12],xlabel='Preference − intake acrophase (h)',title='A  Paired phase differences')
+    ax.axvline(0,c='.55',ls='--',lw=.8);ax.set(yticks=[0,1,2],yticklabels=labels,ylim=(2.6,-.6),xlim=(-12,12),xticks=[-12,-6,0,6,12],xlabel='Preference − intake acrophase (h)',title='A  Paired phase differences')
     ax=axs[1]
     for scope,color,label in [('All','#3478a3','All'),('F','#b8679f','Female'),('M','#555555','Male')]:
         g=xc[xc.scope.eq(scope)].sort_values('lag_h');x=np.r_[g.lag_h,12];m=np.r_[g.mean_r,g.mean_r.iloc[0]]
